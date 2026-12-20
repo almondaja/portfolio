@@ -10,7 +10,6 @@ export const personalInfo = {
   email: "audreyraymond14@gmail.com",
   github: "https://github.com/almondaja",
   linkedin: "https://www.linkedin.com/in/audrey-raymond-2126a6418/",
-  twitter: "",
   location: "Indonesia",
   availability: "Open to opportunities",
 };
@@ -104,8 +103,8 @@ export const projects: Project[] = [
     slug: "promptforge",
     name: "PromptForge",
     description: "Playground untuk menguji, membandingkan, dan mengevaluasi prompt AI.",
-    technologies: ["TypeScript", "React", "Ollama", "Streaming API"],
-    github: null,
+    technologies: ["Next.js", "TypeScript", "Prisma", "OpenAI", "Anthropic", "Gemini"],
+    github: "https://github.com/almondaja/PromptForge",
     demo: null,
     featured: true,
     problems: [
