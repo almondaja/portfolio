@@ -1,3 +1,5 @@
+export const siteUrl = "https://audrey-raymond.vercel.app";
+
 export const personalInfo = {
   name: "Audrey Raymond",
   role: "Informatics Student / Software Developer",
