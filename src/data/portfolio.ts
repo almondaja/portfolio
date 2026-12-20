@@ -105,7 +105,7 @@ export const projects: Project[] = [
     description: "Playground untuk menguji, membandingkan, dan mengevaluasi prompt AI.",
     technologies: ["Next.js", "TypeScript", "Prisma", "OpenAI", "Anthropic", "Gemini"],
     github: "https://github.com/almondaja/PromptForge",
-    demo: null,
+    demo: "https://promptforge-iota-five.vercel.app",
     featured: true,
     problems: [
       "Uji prompt manual bertahap, sulit bandingkan hasil antar model.",
