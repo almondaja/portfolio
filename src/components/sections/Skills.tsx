@@ -11,6 +11,10 @@ import {
   FileCode,
   GitBranch,
   Server,
+  Wifi,
+  Plug,
+  Bug,
+  Bot,
 } from "lucide-react";
 import { skills } from "@/data/portfolio";
 
@@ -29,6 +33,14 @@ const SKILL_ICONS: Record<string, typeof Code2> = {
   server: Server,
   "git-branch": GitBranch,
   "file-code": FileCode,
+  github: GitBranch,
+  terminal: Terminal,
+  wifi: Wifi,
+  cpu: Cpu,
+  zap: Zap,
+  plug: Plug,
+  bug: Bug,
+  bot: Bot,
 };
 
 export function Skills() {

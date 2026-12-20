@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function CustomCursor() {
   const [cursor, setCursor] = useState({ x: -100, y: -100, visible: false });
   const [hovering, setHovering] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const move = (e: MouseEvent) => {
@@ -32,7 +34,7 @@ export function CustomCursor() {
     setIsDesktop(window.innerWidth >= 1024);
   }, []);
 
-  if (!isDesktop) return null;
+  if (!isDesktop || reduceMotion) return null;
 
   return (
     <div

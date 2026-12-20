@@ -2,12 +2,10 @@
 
 import { motion } from "framer-motion";
 import NextLink from "next/link";
-import { Mail, GitBranch, Link as LucideLink, Code, ArrowRight } from "lucide-react";
-import { useReducedMotion } from "@/hooks/useCursor";
+import { Mail, GitBranch, Link as LucideLink, ArrowRight } from "lucide-react";
+import { personalInfo } from "@/data/portfolio";
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       <div className="absolute inset-0 bg-black/[0.8] z-0" />
@@ -67,34 +65,37 @@ export function Hero() {
           </motion.div>
 
           <div className="mt-8 flex items-center gap-6 opacity-50 group-hover:opacity-100 transition-opacity">
-
-          <div className="mt-8 flex items-center gap-6 opacity-50 group-hover:opacity-100 transition-opacity">
-            <a href="#" className="group relative">
-              <Code className="w-5 h-5 text-cyan-400 group-hover:text-white transition-colors" />
-              <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Developer
-              </span>
-            </a>
-            <a href="#" className="group relative">
+            <a href={`mailto:${personalInfo.email}`} className="group relative" aria-label="Email">
               <Mail className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                 Email
               </span>
             </a>
-            <a href="#" className="group relative">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative"
+              aria-label="GitHub"
+            >
               <GitBranch className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                 GitHub
               </span>
             </a>
-            <a href="#" className="group relative">
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative"
+              aria-label="LinkedIn"
+            >
               <LucideLink className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                 LinkedIn
               </span>
             </a>
           </div>
-        </div>
         </motion.div>
       </div>
     </section>

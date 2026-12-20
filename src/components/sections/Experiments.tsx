@@ -78,7 +78,7 @@ export function Experiments() {
                     ))}
                   </div>
                   <Link
-                    href={exp.link}
+                    href={`/experiments/${exp.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
                   >
                     Explore <ArrowRight className="w-3 h-3" />

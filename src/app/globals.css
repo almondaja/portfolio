@@ -24,9 +24,21 @@
   }
 }
 
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* ponytail: light theme inverts the dark design; swap for a CSS-variable palette if themes diverge */
+html:not(.dark) body {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html:not(.dark) img,
+html:not(.dark) video {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ponytail: custom cursor only when JS cursor is rendered (desktop + no reduced motion) */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
 }

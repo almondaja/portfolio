@@ -30,17 +30,17 @@ export function Projects() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.1 * project.id }}
+              transition={{ delay: 0.05 * (i % 3) }}
               whileHover={{ y: -8 }}
               className="group relative"
             >
-              <div className="bg-gray-900 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300 cursor-pointer">
+              <div className="bg-gray-900 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300">
                 <div className="relative h-48 bg-gray-800 overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">

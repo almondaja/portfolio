@@ -32,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <ThemeProvider>
-      <html lang="en" className="scroll-smooth">
+      <html lang="en" className="dark scroll-smooth">
         <body className={`${inter.variable} antialiased text-white bg-black min-h-screen`}>
           <Navbar />
           <CustomCursor />

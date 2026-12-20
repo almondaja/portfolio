@@ -100,27 +100,17 @@ export default async function ProjectPage({ params }: Props) {
           </Section>
         )}
 
-        {project.screenshots && project.screenshots.length > 0 && (
-          <Section title="Screenshot">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.screenshots.map((src) => (
-                <div key={src} className="aspect-video bg-gray-800 rounded-xl border border-white/10 flex items-center justify-center text-gray-500 text-sm">
-                  {src}
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-
         <div className="flex flex-wrap gap-4">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
-          >
-            <GitBranch className="w-4 h-4" /> GitHub
-          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <GitBranch className="w-4 h-4" /> GitHub
+            </a>
+          )}
           {project.demo && (
             <a
               href={project.demo}

@@ -63,14 +63,12 @@ export type Project = {
   name: string;
   description: string;
   technologies: string[];
-  image: string;
-  github: string;
+  github: string | null;
   demo: string | null;
   featured: boolean;
   problems?: string[];
   solutions?: string[];
   timeline?: TimelineStep[];
-  screenshots?: string[];
   status?: string;
   coursework?: boolean;
 };
@@ -82,8 +80,7 @@ export const projects: Project[] = [
     name: "WireLens",
     description: "Visual analyzer untuk membaca dan menganalisis data serial RS485/HEX.",
     technologies: ["TypeScript", "Web Serial API", "Canvas", "Dijkstra"],
-    image: "/images/project-1.svg",
-    github: "https://github.com/almondaja/wirelens",
+    github: null,
     demo: null,
     featured: true,
     status: "In Progress",
@@ -108,8 +105,7 @@ export const projects: Project[] = [
     name: "PromptForge",
     description: "Playground untuk menguji, membandingkan, dan mengevaluasi prompt AI.",
     technologies: ["TypeScript", "React", "Ollama", "Streaming API"],
-    image: "/images/project-2.svg",
-    github: "https://github.com/almondaja/promptforge",
+    github: null,
     demo: null,
     featured: true,
     problems: [
@@ -133,8 +129,7 @@ export const projects: Project[] = [
     name: "FlowState",
     description: "Visualisasi alur eksekusi kode secara interaktif.",
     technologies: ["TypeScript", "React", "Graph", "Canvas"],
-    image: "/images/project-3.svg",
-    github: "https://github.com/almondaja/flowstate",
+    github: null,
     demo: null,
     featured: true,
     problems: [
@@ -158,8 +153,7 @@ export const projects: Project[] = [
     name: "GhostPing",
     description: "Dashboard monitoring server dengan simulasi gangguan dan analisis uptime.",
     technologies: ["JavaScript", "Node.js", "WebSocket", "Chart.js", "Docker"],
-    image: "/images/project-4.svg",
-    github: "https://github.com/almondaja/ghostping",
+    github: null,
     demo: null,
     featured: false,
     status: "In Progress",
@@ -184,8 +178,7 @@ export const projects: Project[] = [
     name: "DataPulse",
     description: "Dashboard analitik data real-time dengan generator data dan deteksi anomali.",
     technologies: ["React", "WebSocket", "PostgreSQL", "Chart.js", "Docker"],
-    image: "/images/project-5.svg",
-    github: "https://github.com/almondaja/datapulse",
+    github: null,
     demo: null,
     featured: false,
     status: "In Progress",
@@ -210,7 +203,6 @@ export const projects: Project[] = [
     name: "SmartCharge",
     description: "Aplikasi web untuk monitoring & simulasi pengisian daya (charging) dengan status & riwayat.",
     technologies: ["JavaScript", "Node.js", "React"],
-    image: "/images/project-6.svg",
     github: "https://github.com/almondaja/SmartCharge",
     demo: null,
     featured: false,
@@ -229,7 +221,6 @@ export const projects: Project[] = [
     name: "E-commerce Microservices",
     description: "E-commerce microservices: api-gateway, order/product/payment/user service, frontend, docker-compose & deploy.",
     technologies: ["JavaScript", "Node.js", "Docker", "REST"],
-    image: "/images/project-7.svg",
     github: "https://github.com/almondaja/ecommerce-microservices",
     demo: null,
     featured: false,
@@ -249,7 +240,6 @@ export const projects: Project[] = [
     name: "Toko Microservices + RabbitMQ",
     description: "Microservices toko (gateway, order/product/service) dengan RabbitMQ untuk antrean pesan + smoke test.",
     technologies: ["JavaScript", "Node.js", "RabbitMQ", "Docker"],
-    image: "/images/project-8.svg",
     github: "https://github.com/almondaja/toko-microservices-rabbitmq",
     demo: null,
     featured: false,
@@ -269,7 +259,6 @@ export const projects: Project[] = [
     name: "gRPC Lab 6",
     description: "Lab gRPC: definisi proto, server, dan client dengan product.proto.",
     technologies: ["JavaScript", "Node.js", "gRPC", "Protocol Buffers"],
-    image: "/images/project-8.svg",
     github: "https://github.com/almondaja/grpclab6",
     demo: null,
     featured: false,
@@ -289,7 +278,6 @@ export const projects: Project[] = [
     name: "GraphQL Tugas",
     description: "Tugas GraphQL: schema, resolver, dan frontend (graphql-vercel) untuk query data.",
     technologies: ["JavaScript", "GraphQL", "Node.js"],
-    image: "/images/project-8.svg",
     github: "https://github.com/almondaja/tugas-graphql",
     demo: null,
     featured: false,
@@ -309,7 +297,6 @@ export const projects: Project[] = [
     name: "Toko Microservices + API Gateway",
     description: "Microservices toko dengan api-gateway (gateway/order/product/service) + smoke test.",
     technologies: ["JavaScript", "Node.js", "REST"],
-    image: "/images/project-8.svg",
     github: "https://github.com/almondaja/toko-microservices-api-gateway",
     demo: null,
     featured: false,
@@ -332,7 +319,7 @@ export const experiments = [
     description: "Interactive 3D visualization of neural network training — watch weights adjust in real-time with WebGL.",
     technologies: ["Three.js", "TensorFlow.js", "WebGL"],
     status: "In Progress",
-    link: "/experiments/nn-visualizer",
+    slug: "nn-visualizer",
   },
   {
     id: 2,
@@ -340,7 +327,7 @@ export const experiments = [
     description: "Procedural art generator using noise functions and particle systems. Export as SVG or PNG.",
     technologies: ["Canvas API", "Perlin Noise", "TypeScript"],
     status: "Complete",
-    link: "/experiments/generative-art",
+    slug: "generative-art",
   },
   {
     id: 3,
@@ -348,7 +335,7 @@ export const experiments = [
     description: "Test and compare prompts across multiple local models side-by-side with parameter tuning.",
     technologies: ["Ollama", "Next.js", "Streaming API"],
     status: "Prototype",
-    link: "/experiments/prompt-playground",
+    slug: "prompt-playground",
   },
   {
     id: 4,
@@ -356,6 +343,6 @@ export const experiments = [
     description: "Simulate ESP-MESH networks with configurable topologies, packet loss, and latency visualization.",
     technologies: ["React", "Canvas", "Graph Theory"],
     status: "Research",
-    link: "/experiments/mesh-simulator",
+    slug: "mesh-simulator",
   },
 ];

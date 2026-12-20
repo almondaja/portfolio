@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, GitBranch, Link, MapPin } from "lucide-react";
+
 import { personalInfo } from "@/data/portfolio";
 
 export function Contact() {
@@ -43,7 +44,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">Email</p>
-                  <p className="text-white">{personalInfo.email}</p>
+                  <p className="text-white"><a href={`mailto:${personalInfo.email}`} className="hover:text-cyan-400 transition-colors break-all">{personalInfo.email}</a></p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -52,7 +53,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">GitHub</p>
-                  <p className="text-white">{personalInfo.github}</p>
+                  <p className="text-white"><a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors break-all">{personalInfo.github}</a></p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -61,7 +62,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">LinkedIn</p>
-                  <p className="text-white">{personalInfo.linkedin}</p>
+                  <p className="text-white"><a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors break-all">{personalInfo.linkedin}</a></p>
                 </div>
               </div>
             </div>
@@ -102,6 +103,13 @@ export function Contact() {
               Built with Next.js, Tailwind CSS, Framer Motion &hearts; by Audrey Raymond
             </p>
             <div className="flex gap-6">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Email"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
               <a
                 href={personalInfo.github}
                 target="_blank"

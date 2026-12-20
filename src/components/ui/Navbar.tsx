@@ -1,29 +1,25 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/hooks/useTheme";
 import { Menu, X, Sun, Moon, Code2 } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experiments", label: "Experiments" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experiments", label: "Experiments" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
-  const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className={cn("fixed top-0 w-full z-50 transition-colors duration-300", "bg-black/30 backdrop-blur-md border-b border-white/5")}>
+    <nav className="fixed top-0 w-full z-50 transition-colors duration-300 bg-black/30 backdrop-blur-md border-b border-white/5">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <Code2 className="w-6 h-6 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
@@ -34,11 +30,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                pathname === item.href ? "text-cyan-400" : "text-gray-400 hover:text-white"
-              )}
-              onClick={() => router.back()}
+              className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
             >
               {item.label}
             </Link>
@@ -48,7 +40,7 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors text-gray-400 hover:text-white"
-            aria-label="Toggle theme"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -56,6 +48,7 @@ export function Navbar() {
             className="md:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
