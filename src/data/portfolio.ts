@@ -1,4 +1,4 @@
-export const siteUrl = "https://audrey-raymond.vercel.app";
+export const siteUrl = "https://website-audrey-raymond.vercel.app";
 
 export const personalInfo = {
   name: "Audrey Raymond",
