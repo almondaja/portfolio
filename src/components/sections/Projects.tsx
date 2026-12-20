@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowRight, Code2, ExternalLink } from "lucide-react";
 import { projects } from "@/data/portfolio";
 
 export function Projects() {
@@ -75,12 +75,24 @@ export function Projects() {
                     ))}
                   </div>
 
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="w-full py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors flex items-center justify-center gap-2"
-                  >
-                    View Details <ArrowRight className="w-3 h-3" />
-                  </Link>
+                  <div className="flex gap-2">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="flex-1 py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors flex items-center justify-center gap-2"
+                    >
+                      View Details <ArrowRight className="w-3 h-3" />
+                    </Link>
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-3 bg-cyan-500 rounded-xl text-sm font-medium text-black hover:bg-cyan-400 transition-colors flex items-center justify-center gap-2"
+                      >
+                        Live Demo <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>
