@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-10">
+      <h2 className="text-xl font-bold text-white mb-4">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
@@ -32,13 +41,6 @@ export default async function ProjectPage({ params }: Props) {
   const sectionTitle = isCoursework ? "Tugas" : project.status === "In Progress" ? "Proses build" : "Tahapan";
   const problems = project.problems ?? [];
   const solutions = project.solutions ?? [];
-
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <section className="mb-10">
-      <h2 className="text-xl font-bold text-white mb-4">{title}</h2>
-      {children}
-    </section>
-  );
 
   return (
     <main className="min-h-screen pt-24 pb-16 px-6">

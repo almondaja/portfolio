@@ -1,13 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mql = window.matchMedia(query);
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false
+  );
+}
 
 export function CustomCursor() {
   const [cursor, setCursor] = useState({ x: -100, y: -100, visible: false });
   const [hovering, setHovering] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 1024px) and (pointer: fine)");
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
     const move = (e: MouseEvent) => {
@@ -26,12 +38,6 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", move);
       document.removeEventListener("mouseleave", leave);
     };
-  }, []);
-
-  // Only render on desktop
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    setIsDesktop(window.innerWidth >= 1024);
   }, []);
 
   if (!isDesktop || reduceMotion) return null;

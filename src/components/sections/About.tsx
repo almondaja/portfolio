@@ -22,7 +22,7 @@ export function About() {
                     <Code className="w-12 h-12 text-cyan-400" />
                   </div>
                   <p className="text-gray-400 text-center max-w-xs mx-auto">
-                    "I build things, break things, and build them again."
+                    &ldquo;I build things, break things, and build them again.&rdquo;
                   </p>
                 </div>
               </div>

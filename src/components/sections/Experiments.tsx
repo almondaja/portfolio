@@ -2,15 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Zap, Code, Cpu, Terminal, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { experiments } from "@/data/portfolio";
-
-const experimentIcons: Record<string, typeof Zap> = {
-  "In Progress": Zap,
-  Complete: Code,
-  Prototype: Cpu,
-  Research: Terminal,
-};
 
 export function Experiments() {
   return (
@@ -38,7 +31,6 @@ export function Experiments() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {experiments.map((exp) => {
-            const Icon = experimentIcons[exp.status] || Zap;
             return (
               <motion.div
                 key={exp.id}
