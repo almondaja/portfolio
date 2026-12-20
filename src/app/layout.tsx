@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/hooks/useTheme";
 import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { siteUrl } from "@/data/portfolio";
@@ -31,14 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ThemeProvider>
-      <html lang="en" className="dark scroll-smooth">
-        <body className={`${inter.variable} antialiased text-white bg-black min-h-screen`}>
-          <Navbar />
-          <CustomCursor />
-          {children}
-        </body>
-      </html>
-    </ThemeProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.variable} antialiased text-white bg-black min-h-screen`}>
+        <Navbar />
+        <CustomCursor />
+        {children}
+      </body>
+    </html>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "@/hooks/useTheme";
-import { Menu, X, Sun, Moon, Code2 } from "lucide-react";
+import { Menu, X, Code2 } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
@@ -15,7 +14,6 @@ const navItems = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -36,23 +34,14 @@ export function Navbar() {
             </Link>
           ))}
         </div>
-        <div className="flex items-center gap-4">
-          <button
-            onClick={toggleTheme}
-            className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors text-gray-400 hover:text-white"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-          <button
-            className="md:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
+        <button
+          className="md:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
       </div>
       <AnimatePresence>
         {isOpen && (
