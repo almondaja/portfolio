@@ -1,102 +1,116 @@
-"use client";
-
-import { motion } from "framer-motion";
 import NextLink from "next/link";
-import { Mail, GitBranch, Link as LucideLink, ArrowRight } from "lucide-react";
+import { ArrowRight, GitBranch, Link as LucideLink, Mail } from "lucide-react";
+import { BitSlot } from "@/components/bit/BitSlot";
 import { personalInfo } from "@/data/portfolio";
 
 export function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-black/[0.8] z-0" />
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
-      </div>
-
-      <div className="relative z-20 w-full max-w-5xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col items-center justify-center text-center gap-8"
-        >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium uppercase tracking-wider">
-            Available for opportunities
-          </span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight"
+    <section id="home" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-7">
+          <p
+            className="hero-reveal flex items-center gap-2 font-mono text-xs text-board"
+            style={{ animationDelay: "0ms" }}
           >
-            Hey, I&apos;m <span className="text-cyan-400">Audrey.</span>
-          </motion.h1>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-board" />
+            {personalInfo.availability}
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-4 text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed"
+          <h1
+            className="hero-reveal mt-5 max-w-[11ch] font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.88] tracking-[-0.03em] text-paper"
+            style={{ animationDelay: "80ms" }}
           >
-            Informatics student exploring technology, building things with code, and
-            experimenting with AI, automation, and IoT.
-          </motion.p>
+            {personalInfo.name}
+          </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex flex-wrap justify-center gap-4 pt-4"
+          <p
+            className="hero-reveal mt-6 max-w-[30ch] font-serif text-2xl leading-tight text-paper/85 md:text-3xl"
+            style={{ animationDelay: "160ms" }}
           >
+            {personalInfo.tagline}
+          </p>
+
+          <p
+            className="hero-reveal mt-5 max-w-[62ch] text-base leading-relaxed text-muted md:text-lg"
+            style={{ animationDelay: "240ms" }}
+          >
+            {personalInfo.role}. {personalInfo.bio}
+          </p>
+
+          <div className="hero-reveal mt-8 flex flex-wrap gap-3" style={{ animationDelay: "320ms" }}>
             <NextLink
               href="#projects"
-              className="px-8 py-4 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-full transition-all duration-300 flex items-center gap-2"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-copper px-5 py-3 font-mono text-sm font-medium text-bench transition-colors hover:bg-paper"
             >
-              Explore Projects <ArrowRight className="w-4 h-4" />
+              Explore projects <ArrowRight className="h-4 w-4" />
             </NextLink>
             <NextLink
               href="#contact"
-              className="px-8 py-4 border border-white/20 hover:bg-white/10 text-white font-semibold rounded-full transition-all duration-300 flex items-center gap-2"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-paper/20 px-5 py-3 font-mono text-sm text-paper transition-colors hover:border-copper hover:text-copper"
             >
-              Contact Me <ArrowRight className="w-4 h-4" />
+              Contact me
             </NextLink>
-          </motion.div>
+          </div>
 
-          <div className="mt-8 flex items-center gap-6 opacity-50 group-hover:opacity-100 transition-opacity">
-            <a href={`mailto:${personalInfo.email}`} className="group relative" aria-label="Email">
-              <Mail className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
-              <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Email
-              </span>
+          <div
+            className="hero-reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted"
+            style={{ animationDelay: "400ms" }}
+          >
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-paper"
+              aria-label="Email"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" /> Email
             </a>
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative"
+              className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-paper"
               aria-label="GitHub"
             >
-              <GitBranch className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
-              <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                GitHub
-              </span>
+              <GitBranch className="h-4 w-4" aria-hidden="true" /> GitHub
             </a>
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative"
+              className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-paper"
               aria-label="LinkedIn"
             >
-              <LucideLink className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
-              <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                LinkedIn
-              </span>
+              <LucideLink className="h-4 w-4" aria-hidden="true" /> LinkedIn
             </a>
           </div>
-        </motion.div>
+        </div>
+
+        <div className="hero-reveal lg:col-span-5" style={{ animationDelay: "200ms" }}>
+          <div className="bench-grid relative aspect-[5/4] overflow-hidden rounded-xl border border-paper/12 bg-panel">
+            <svg
+              viewBox="0 0 400 300"
+              className="absolute inset-0 h-full w-full text-board/45"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M0 84 H68 V46 H118 V112 H184" />
+              <path d="M400 214 H330 V252 H264 V190 H200" />
+              <path d="M60 300 V232 H130 V188" />
+              <rect x="122" y="112" width="64" height="64" rx="4" strokeDasharray="4 5" />
+              <circle cx="68" cy="84" r="4" fill="currentColor" />
+              <circle cx="330" cy="214" r="4" fill="currentColor" />
+              <path d="M154 112 V176 M176 112 V176 M122 128 H186 M122 160 H186" opacity="0.7" />
+              <path d="M154 144 H200" className="text-copper" />
+            </svg>
+            <div className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[10px] text-muted">
+              <span>{personalInfo.location}</span>
+              <span className="h-2 w-2 rounded-full bg-copper" />
+            </div>
+            <BitSlot variant="hero" className="absolute inset-0 flex items-center justify-center pb-4" />
+          </div>
+        </div>
       </div>
     </section>
   );

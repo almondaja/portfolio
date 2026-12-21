@@ -1,20 +1,42 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-bench: #0F120E;
+  --color-panel: #1A2018;
+  --color-paper: #F2EBDD;
+  --color-muted: #A3AC9B;
+  --color-board: #63B57A;
+  --color-copper: #E0A458;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer base {
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
+    --background: var(--color-bench);
+    --foreground: var(--color-paper);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
   }
 
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-serif);
     overflow-x: hidden;
   }
 
-  html {
-    scroll-behavior: smooth;
+  ::selection {
+    background: var(--color-copper);
+    color: var(--color-bench);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
   }
 }
 
@@ -22,13 +44,86 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  .bench-grid {
+    background-image:
+      linear-gradient(to right, rgb(242 235 221 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(242 235 221 / 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bench-dots {
+    background-image: radial-gradient(rgb(242 235 221 / 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .section-trace {
+    position: relative;
+  }
+
+  .section-trace::before {
+    content: "";
+    position: absolute;
+    inset-inline: 1.5rem;
+    top: 0;
+    height: 1px;
+    background: rgb(242 235 221 / 0.1);
+  }
+
+  .section-trace::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: calc(1.5rem - 3px);
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-board);
+    box-shadow: 0 0 0 3px rgb(99 181 122 / 0.14);
+  }
 }
 
-/* ponytail: custom cursor only when JS cursor is rendered (desktop + no reduced motion) */
-@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body,
-  a,
-  button {
-    cursor: none;
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-reveal {
+  animation: hero-reveal 0.65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rail-progress {
+    transform: translateX(-50%) scaleY(1) !important;
+  }
+}
+
+/* Native cursor is hidden only while CustomCursor has rendered and is visible. */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
 }

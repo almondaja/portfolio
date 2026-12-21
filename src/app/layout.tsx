@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { BitProvider } from "@/components/bit/BitProvider";
 import { siteUrl } from "@/data/portfolio";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader" });
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,10 +38,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} antialiased text-white bg-black min-h-screen`}>
-        <Navbar />
-        <CustomCursor />
-        {children}
+      <body className={`${newsreader.variable} ${plexMono.variable} min-h-screen bg-bench font-serif text-paper antialiased`}>
+        <Link
+          href="#main-content"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-md bg-copper px-4 py-3 font-mono text-sm text-bench transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </Link>
+        <BitProvider>
+          <Navbar />
+          <CustomCursor />
+          {children}
+        </BitProvider>
       </body>
     </html>
   );

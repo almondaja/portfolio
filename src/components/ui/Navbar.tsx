@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Code2 } from "lucide-react";
+import { Bot, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useBit } from "@/components/bit/BitProvider";
 
 const navItems = [
   { href: "/#home", label: "Home" },
@@ -15,52 +16,87 @@ const navItems = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { enabled, toggle } = useBit();
 
   return (
-    <nav className="fixed top-0 w-full z-50 transition-colors duration-300 bg-black/30 backdrop-blur-md border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <Code2 className="w-6 h-6 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
-          <span className="text-xl font-bold text-white tracking-tight">Audrey.</span>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-bench/90 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <Link href="/" className="group inline-flex items-center gap-2.5" aria-label="Audrey Raymond home">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-board shadow-[0_0_0_4px_rgb(99_181_122_/_0.14)] transition-colors group-hover:bg-copper"
+          />
+          <span className="font-serif text-lg leading-none text-paper">Audrey Raymond</span>
         </Link>
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
+              className="font-mono text-xs text-muted transition-colors hover:text-paper"
             >
               {item.label}
             </Link>
           ))}
         </div>
         <button
-          className="md:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
+          type="button"
+          onClick={toggle}
+          aria-label={enabled ? "Hide Bit character" : "Show Bit character"}
+          className="hidden min-h-11 items-center gap-2 rounded-md border border-paper/10 px-2 py-1 font-mono text-[10px] text-muted transition-colors hover:border-copper/50 hover:text-paper md:inline-flex"
         >
-          {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+          Bit
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${enabled ? "bg-board" : "bg-paper/30"}`}
+          />
+        </button>
+        <button
+          type="button"
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-paper/15 text-paper md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav"
+        >
+          {isOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            id="mobile-nav"
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="absolute top-16 left-0 right-0 bg-black/80 backdrop-blur-md border-b border-white/10 px-6 py-4 flex flex-col gap-4"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="border-b border-paper/10 bg-bench px-6 pb-5 pt-2 md:hidden"
           >
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-gray-300 hover:text-white transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+            <div className="flex flex-col">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex min-h-11 items-center border-b border-paper/5 font-mono text-sm text-paper/80 transition-colors last:border-b-0 hover:text-copper"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={enabled ? "Hide Bit character" : "Show Bit character"}
+              className="mt-2 flex min-h-11 items-center justify-between rounded-md border border-paper/10 px-3 font-mono text-xs text-paper/80"
+            >
+              <span className="flex items-center gap-2">
+                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+                Bit character
+              </span>
+              <span className={enabled ? "text-board" : "text-muted"}>{enabled ? "on" : "off"}</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

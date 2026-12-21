@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Audrey Raymond — Portfolio
 
-## Getting Started
+Personal portfolio for Audrey Raymond, an Informatics student and software developer interested in software development, AI, automation, and IoT.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Cache Components, Partial Prefetching)
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Lucide icons
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/` — routes, layout, metadata, sitemap, and generated Open Graph image
+- `src/components/sections/` — page sections
+- `src/components/ui/` — navbar, custom cursor, diagrams, and status LEDs
+- `src/components/bit/` — original animated Bit character
+- `src/data/portfolio.ts` — single source for personal info, skills, projects, and experiments
+- `src/app/projects/[slug]/` and `src/app/experiments/[slug]/` — detail pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Project and experiment content lives in `src/data/portfolio.ts`.
+- Experiment detail links and sitemap entries are shown only when an experiment has `notes`.
+- Bit visibility preference is stored in `localStorage` under `audrey.bit.enabled`.
+- Project screenshots and CV are not included yet; add them when available.

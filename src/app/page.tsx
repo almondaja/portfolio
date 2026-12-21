@@ -4,10 +4,12 @@ import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Experiments } from "@/components/sections/Experiments";
 import { Contact } from "@/components/sections/Contact";
+import { CircuitRail } from "@/components/ui/CircuitRail";
 
 export default function Home() {
   return (
-    <main className="flex flex-col">
+    <main id="main-content" tabIndex={-1} className="relative flex flex-col outline-none lg:pl-12">
+      <CircuitRail />
       <Hero />
       <About />
       <Skills />

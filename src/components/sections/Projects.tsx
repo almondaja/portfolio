@@ -1,102 +1,80 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Code2, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/portfolio";
+import { StatusLed } from "@/components/ui/StatusLed";
+import { BitSlot } from "@/components/bit/BitSlot";
+import { ProjectCard } from "./ProjectCard";
 
 export function Projects() {
+  const featuredProjects = projects.filter((project) => project.featured && !project.coursework);
+  const otherProjects = projects.filter((project) => !project.featured && !project.coursework);
+  const courseworkProjects = projects.filter((project) => project.coursework);
+
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-white mb-4"
-          >
-            Projects
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-400"
-          >
-            Things I&apos;ve built and continue to improve
-          </motion.p>
+    <section id="projects" className="section-trace py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
+            <p className="mt-4 text-lg text-muted">
+              Things I&apos;ve built and continue to improve.
+            </p>
+          </div>
+          <BitSlot variant="projects" className="w-36 shrink-0 sm:w-48" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 * (i % 3) }}
-              whileHover={{ y: -8 }}
-              className="group relative"
-            >
-              <div className="bg-gray-900 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300">
-                <div className="relative h-48 bg-gray-800 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                      <Code2 className="w-8 h-8" />
-                    </div>
-                  </div>
+        <div className="mt-10">
+          <h3 className="font-serif text-2xl text-paper">Featured projects</h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} featured />
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <h3 className="font-serif text-2xl text-paper">Other builds</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {otherProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-xl border border-paper/10 bg-panel">
+          <div className="border-b border-paper/10 p-5">
+            <h3 className="font-serif text-2xl text-paper">Coursework</h3>
+          </div>
+          <ul className="divide-y divide-paper/10">
+            {courseworkProjects.map((project) => (
+              <li
+                key={project.id}
+                data-project-card
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
+              >
+                <div className="min-w-0">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="font-serif text-lg text-paper transition-colors hover:text-copper"
+                  >
+                    {project.name}
+                  </Link>
+                  <p className="mt-1 font-mono text-[10px] text-muted">
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </p>
                 </div>
-
-                <div className="p-6">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
-                      {project.name}
-                    </h3>
-                    {project.featured && (
-                        <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
-                          {project.status === "In Progress" ? "In Progress" : "Featured"}
-                        </span>
-                      )}
-                      {project.status && project.status !== "In Progress" && (
-                        <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
-                          {project.status}
-                        </span>
-                      )}
-                  </div>
-                  <p className="text-gray-400 text-sm mb-6 line-clamp-3">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span key={tech} className="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-[10px] font-medium text-cyan-300 uppercase tracking-tighter">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-2">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="flex-1 py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors flex items-center justify-center gap-2"
-                    >
-                      View Details <ArrowRight className="w-3 h-3" />
-                    </Link>
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 py-3 bg-cyan-500 rounded-xl text-sm font-medium text-black hover:bg-cyan-400 transition-colors flex items-center justify-center gap-2"
-                      >
-                        Live Demo <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
+                <div className="flex items-center gap-3">
+                  {project.status && <StatusLed status={project.status} />}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-board transition-colors hover:text-paper"
+                  >
+                    Details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
