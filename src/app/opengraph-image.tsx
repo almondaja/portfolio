@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Audrey Raymond and Bit on the workbench";
+export const alt = "Audrey Raymond portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,49 +46,8 @@ export default function Image() {
             borderRadius: 24,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ width: 6, height: 46, backgroundColor: "#63B57A" }} />
-            <div
-              style={{
-                width: 26,
-                height: 26,
-                borderRadius: 13,
-                backgroundColor: "#E0A458",
-                marginBottom: 18,
-              }}
-            />
-            <div
-              style={{
-                width: 220,
-                height: 170,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#0F120E",
-                border: "3px solid #63B57A",
-                borderRadius: 24,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center" }}>
-                <div
-                  style={{
-                    width: 30,
-                    height: 30,
-                    borderRadius: 15,
-                    backgroundColor: "#63B57A",
-                    marginRight: 34,
-                  }}
-                />
-                <div
-                  style={{
-                    width: 30,
-                    height: 30,
-                    borderRadius: 15,
-                    backgroundColor: "#63B57A",
-                  }}
-                />
-              </div>
-            </div>
+          <div style={{ display: "flex", fontSize: 110, fontWeight: 700, letterSpacing: -6, color: "#63B57A" }}>
+            AR
           </div>
         </div>
       </div>
