@@ -159,3 +159,17 @@ Rencana disetujui pemilik sebelum coding.
 - Konfirmasi status nyata FlowState, GhostPing, DataPulse (sementara `Concept`).
 - Notes eksperimen faktual jika ingin tombol Explore dan sitemap menautkannya.
 - Ulas screenshot lokal sebelum push. Belum ada commit atau push; branch tetap `redesign/character` dan menunggu persetujuan pemilik.
+
+## Tahap 6 — Bit global, asisten, dan tour
+
+- [x] Branch `feat/bit-assistant` dibuat dari `origin/main` terbaru (`19e6c63`); tidak push/merge.
+- [x] Satu Bit global dimuat client-only via `BitSlot` di root layout; instance section dihapus. Halaman 404 memakai portrait statis, bukan instance kedua.
+- [x] Posisi pointer memakai Framer Motion values/spring tanpa React render per mousemove; diam saat cursor idle/dekat, menghindari controls/teks, clamp viewport. Mobile patrol idle dihentikan saat sentuh/ketik; `prefers-reduced-motion` statis, tetap mencari posisi aman.
+- [x] Outfit SVG per section (`hero`, About, Skills, Projects, Experiments, Contact), transisi opacity, topi malam lokal. Mood idle/thinking/speaking/confused.
+- [x] Mini input tanya jawab, tanpa riwayat; teks plain React; Enter kirim, Escape tutup + pulihkan fokus. Jawaban berpijak pada `portfolio.ts`, bilingual, fuzzy typo ringan, context follow-up. Pengalaman kerja diarahkan ke LinkedIn; Concept disebut rencana; injection/topik luar ditolak.
+- [x] 58 unit cases Node bawaan: seluruh proyek, ID/EN, typo, context, tour, topik luar, injection, pengalaman kerja.
+- [x] Tour membacakan semua section dan tiap project, scroll/posisi Bit, ID/EN, captions; Pause, Skip, Stop, Mute. Tanpa Web Speech, captions dan Skip tetap jalan.
+- [x] `npm run test:bit`: 58/58; `npx tsc --noEmit`, `npm run lint`, `npm run build`: lolos. Build menghasilkan 24 route.
+- [x] Chromium browser automation production build 1440×900 dan 360×800, termasuk reduced motion: satu instance; click/Enter/Q&A/follow-up/Escape/focus restore; tour pause/skip/stop/mute; section outfit/night cap; no speech; no injection rendering; overflow 0; controls/Bit dalam viewport; console/page errors kosong.
+- [ ] Suara alami dan perilaku audio di ponsel fisik belum diverifikasi; Web Speech API bergantung browser, voice terpasang, dan interaksi pengguna.
+- [ ] Hasil visual screenshot automation dibuat di `.tmp` dan dibersihkan; screenshot permanen tidak ditambahkan.

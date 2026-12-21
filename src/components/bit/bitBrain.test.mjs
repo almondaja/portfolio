@@ -9,7 +9,9 @@ const ask = (question, context = null) => answerBitQuestion(question, knowledge,
 const cases = [
   { q: "Siapa Audrey Raymond?", expected: /Audrey Raymond/, language: "id" },
   { q: "Who is Audrey Raymond?", expected: /Informatics Student/, language: "en" },
-  { q: "Apa minat Audrey?", expected: /Software Development/, language: "id" },
+  { q: "Apa minat Audrey?", expected: /Pengembangan Perangkat Lunak/, language: "id" },
+  { q: "Siapa Audrey?", expected: /Saya mahasiswa Informatika/, language: "id" },
+  { q: "Apa kontak Audrey?", expected: /Terbuka untuk peluang/, language: "id" },
   { q: "What are Audrey's interests?", expected: /Software Development/, language: "en" },
   { q: "Skill apa saja yang dimiliki Audrey?", expected: /Python/, language: "id" },
   { q: "Which skills does Audrey list?", expected: /Python/, language: "en" },
@@ -86,6 +88,10 @@ test("tour contains every section and every project exactly once", () => {
   }
   assert.equal(new Set(tour.map((item) => item.id)).size, tour.length);
   assert.match(tour.find((item) => item.projectSlug === "datapulse").text, /planned/);
+
+  const indonesianTour = buildBitTour(knowledge, "id");
+  assert.match(indonesianTour[0].text, /Terus belajar/);
+  assert.match(indonesianTour.find((item) => item.projectSlug === "datapulse").text, /Rencana/);
 });
 
 test("work experience answers always point to the data LinkedIn URL", () => {

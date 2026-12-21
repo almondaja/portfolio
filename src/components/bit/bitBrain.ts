@@ -10,9 +10,15 @@ import type {
 export type BitKnowledge = {
   personalInfo: {
     name: string;
+    nameId?: string;
     role: string;
+    roleId?: string;
     tagline: string;
+    taglineId?: string;
     bio: string;
+    bioId?: string;
+    interestsId?: string[];
+    personalityId?: string[];
     interests: string[];
     personality: string[];
     email: string;
@@ -20,6 +26,7 @@ export type BitKnowledge = {
     linkedin: string;
     location: string;
     availability: string;
+    availabilityId?: string;
   };
   skills: Record<string, Array<{ name: string }>>;
   projects: Project[];
@@ -178,11 +185,11 @@ function projectAnswer(
   const technologies = project.technologies.join(", ");
   const text = askTechnology
     ? language === "id"
-      ? `${project.name} memakai ${technologies}.`
-      : `${project.name} uses ${technologies}.`
+      ? `${project.name} memakai: ${technologies}.`
+      : `${project.name} uses: ${technologies}.`
     : language === "id"
-      ? `${project.name} adalah ${projectStatus(project, language)}. ${projectDescription(project, language)} Teknologi: ${technologies}.`
-      : `${project.name} is ${projectStatus(project, language)}. ${projectDescription(project, language)} Technologies: ${technologies}.`;
+      ? `${project.name} — status ${projectStatus(project, language)}. ${projectDescription(project, language)} Teknologi yang tercantum: ${technologies}.`
+      : `${project.name} — ${projectStatus(project, language)}. ${project.description} Listed technologies: ${technologies}.`;
   return answer(text, language, "projects", project.slug);
 }
 
@@ -216,14 +223,14 @@ function experimentList(knowledge: BitKnowledge, language: BitLanguage): string 
 function profileAnswer(knowledge: BitKnowledge, language: BitLanguage): BitAnswer {
   const { personalInfo } = knowledge;
   const text = language === "id"
-    ? `${personalInfo.name} adalah ${personalInfo.role}. ${personalInfo.bio} Minat: ${personalInfo.interests.join(", ")}.`
+    ? `${personalInfo.nameId ?? personalInfo.name} adalah ${personalInfo.roleId ?? personalInfo.role}. ${personalInfo.bioId ?? personalInfo.bio} Minat: ${(personalInfo.interestsId ?? personalInfo.interests).join(", ")}.`
     : `${personalInfo.name} is ${personalInfo.role}. ${personalInfo.bio} Interests: ${personalInfo.interests.join(", ")}.`;
   return answer(text, language, "about");
 }
 
 function skillsAnswer(knowledge: BitKnowledge, language: BitLanguage): BitAnswer {
   const text = language === "id"
-    ? `Skill dan tools yang tercantum: ${allSkills(knowledge).join(", ")}.`
+    ? `Daftar skill dan tools yang tersedia: ${allSkills(knowledge).join(", ")}.`
     : `Listed skills and tools: ${allSkills(knowledge).join(", ")}.`;
   return answer(text, language, "skills");
 }
@@ -231,7 +238,7 @@ function skillsAnswer(knowledge: BitKnowledge, language: BitLanguage): BitAnswer
 function contactAnswer(knowledge: BitKnowledge, language: BitLanguage): BitAnswer {
   const { personalInfo } = knowledge;
   const text = language === "id"
-    ? `Email: ${personalInfo.email}. GitHub: ${personalInfo.github}. LinkedIn: ${personalInfo.linkedin}. Lokasi: ${personalInfo.location}. Ketersediaan: ${personalInfo.availability}.`
+    ? `Email: ${personalInfo.email}. GitHub: ${personalInfo.github}. LinkedIn: ${personalInfo.linkedin}. Lokasi: ${personalInfo.location}. ${personalInfo.availabilityId ?? personalInfo.availability}.`
     : `Email: ${personalInfo.email}. GitHub: ${personalInfo.github}. LinkedIn: ${personalInfo.linkedin}. Location: ${personalInfo.location}. Availability: ${personalInfo.availability}.`;
   return answer(text, language, "contact");
 }
@@ -275,7 +282,7 @@ export function answerBitQuestion(
   }
 
   const normalized = normalize(input);
-  if (/\b(contact|hubungi|menghubungi|email|github|linkedin|lokasi|location|availability|ketersediaan)\b/.test(normalized)) {
+  if (/\b(contact|kontak|hubungi|menghubungi|email|github|linkedin|lokasi|location|availability|ketersediaan)\b/.test(normalized)) {
     return contactAnswer(knowledge, language);
   }
   if (/\b(experiments?|eksperimen|eksperimen|prototypes?|prototipe)\b/.test(normalized)) {
@@ -304,37 +311,45 @@ export function answerBitQuestion(
   return offTopic(language);
 }
 
-function tourProjectText(project: Project): string {
-  const status = planned(project) ? "Concept — planned" : project.status ?? "status not listed";
-  return `${project.name}: ${project.description} Technologies: ${project.technologies.join(", ")}. Status: ${status}.`;
+function tourProjectText(project: Project, language: BitLanguage): string {
+  const description = language === "id" ? projectDescription(project, language) : project.description;
+  const status = planned(project)
+    ? language === "id" ? "Concept — masih rencana" : "Concept — planned"
+    : project.status ?? (language === "id" ? "status tidak tercantum" : "status not listed");
+  return language === "id"
+    ? `${project.name}: ${description} Teknologi yang tercantum: ${project.technologies.join(", ")}. Status: ${status}.`
+    : `${project.name}: ${description} Technologies: ${project.technologies.join(", ")}. Status: ${status}.`;
 }
 
-export function buildBitTour(knowledge: BitKnowledge): BitTourItem[] {
+export function buildBitTour(knowledge: BitKnowledge, language: BitLanguage = "en"): BitTourItem[] {
   const { personalInfo } = knowledge;
+  const words = language === "id"
+    ? { name: personalInfo.nameId ?? personalInfo.name, tagline: personalInfo.taglineId ?? personalInfo.tagline, bio: personalInfo.bioId ?? personalInfo.bio, interests: personalInfo.interestsId ?? personalInfo.interests, personality: personalInfo.personalityId ?? personalInfo.personality, skills: "Skill dan tools yang tersedia", contact: "Kontak" }
+    : { name: personalInfo.name, tagline: personalInfo.tagline, bio: personalInfo.bio, interests: personalInfo.interests, personality: personalInfo.personality, skills: "Skills and tools", contact: "Contact" };
   const sections: Array<Omit<BitTourItem, "id">> = [
     {
       section: "hero",
-      text: `${personalInfo.name}. ${personalInfo.tagline} ${personalInfo.bio}`,
+      text: `${words.name}. ${words.tagline} ${words.bio}`,
     },
     {
       section: "about",
-      text: `${personalInfo.bio} Interests: ${personalInfo.interests.join(", ")}. Personality: ${personalInfo.personality.join(", ")}.`,
+      text: `${words.bio} ${language === "id" ? "Minat" : "Interests"}: ${words.interests.join(", ")}. ${language === "id" ? "Kepribadian" : "Personality"}: ${words.personality.join(", ")}.`,
     },
     {
       section: "skills",
-      text: `Skills and tools: ${allSkills(knowledge).join(", ")}.`,
+      text: `${words.skills}: ${allSkills(knowledge).join(", ")}.`,
     },
     {
       section: "projects",
-      text: projectList(knowledge, "en"),
+      text: projectList(knowledge, language),
     },
     {
       section: "experiments",
-      text: experimentList(knowledge, "en"),
+      text: experimentList(knowledge, language),
     },
     {
       section: "contact",
-      text: `Contact: ${personalInfo.email}. GitHub: ${personalInfo.github}. LinkedIn: ${personalInfo.linkedin}.`,
+      text: `${words.contact}: ${personalInfo.email}. GitHub: ${personalInfo.github}. LinkedIn: ${personalInfo.linkedin}.`,
     },
   ];
   const sectionItems = sections.map((item, index) => ({
@@ -345,8 +360,7 @@ export function buildBitTour(knowledge: BitKnowledge): BitTourItem[] {
     id: `project-${project.slug}`,
     section: "projects" as const,
     projectSlug: project.slug,
-    text: tourProjectText(project),
+    text: tourProjectText(project, language),
   }));
   return [...sectionItems, ...projectItems];
 }
-

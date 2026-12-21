@@ -1,4 +1,3 @@
-import { BitSlot } from "@/components/bit/BitSlot";
 import { personalInfo } from "@/data/portfolio";
 
 export function About() {
@@ -9,7 +8,6 @@ export function About() {
           <h2 className="min-w-[220px] flex-1 font-serif text-4xl leading-tight text-paper md:text-5xl">
             About me
           </h2>
-          <BitSlot variant="about" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-8 grid gap-12 lg:grid-cols-12">

@@ -2,9 +2,15 @@ export const siteUrl = "https://website-audrey-raymond.vercel.app";
 
 export const personalInfo = {
   name: "Audrey Raymond",
+  nameId: "Audrey Raymond",
   role: "Informatics Student / Software Developer",
+  roleId: "Mahasiswa Informatika / Pengembang Perangkat Lunak",
   tagline: "Still learning, still building, always exploring.",
+  taglineId: "Terus belajar, terus berkarya, selalu bereksplorasi.",
   bio: "I'm an Informatics student who enjoys exploring technology, experimenting with new tools, and building things with code. I'm particularly interested in software development, AI, automation, and IoT.",
+  bioId: "Saya mahasiswa Informatika yang senang menjelajahi teknologi, bereksperimen dengan alat baru, dan membuat berbagai hal dengan kode. Minat saya terutama pada pengembangan perangkat lunak, AI, otomasi, dan IoT.",
+  interestsId: ["Pengembangan Perangkat Lunak", "Pengembangan Web", "Kecerdasan Buatan", "Otomasi", "IoT"],
+  personalityId: ["Penuh rasa ingin tahu", "Eksperimental", "Berorientasi teknologi", "Terus belajar"],
   interests: ["Software Development", "Web Development", "Artificial Intelligence", "Automation", "IoT"],
   personality: ["Curious", "Experimental", "Technology-oriented", "Continuously learning"],
   email: "audreyraymond14@gmail.com",
@@ -12,6 +18,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/audrey-raymond-2126a6418/",
   location: "Indonesia",
   availability: "Open to opportunities",
+  availabilityId: "Terbuka untuk peluang",
 };
 
 export const skills = {

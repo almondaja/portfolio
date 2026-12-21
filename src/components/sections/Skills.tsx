@@ -1,4 +1,3 @@
-import { BitSlot } from "@/components/bit/BitSlot";
 import { skills } from "@/data/portfolio";
 
 const categoryLabels: Record<string, string> = {
@@ -18,7 +17,6 @@ export function Skills() {
             <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Skills &amp; tools</h2>
             <p className="mt-4 text-lg text-muted">Technologies I work with and explore.</p>
           </div>
-          <BitSlot variant="skills" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-12 overflow-hidden rounded-xl border border-paper/10 bg-panel">

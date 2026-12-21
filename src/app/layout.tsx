@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { BitProvider } from "@/components/bit/BitProvider";
+import { BitSlot } from "@/components/bit/BitSlot";
 import { siteUrl } from "@/data/portfolio";
 
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader" });
@@ -49,6 +50,7 @@ export default function RootLayout({
           <Navbar />
           <CustomCursor />
           {children}
+          <BitSlot />
         </BitProvider>
       </body>
     </html>
