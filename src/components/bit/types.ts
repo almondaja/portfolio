@@ -1,0 +1,1 @@
+export type BitVariant = "hero" | "about" | "skills" | "projects" | "experiments" | "contact";

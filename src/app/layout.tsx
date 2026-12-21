@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { BitProvider } from "@/components/bit/BitProvider";
 import { siteUrl } from "@/data/portfolio";
 
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader" });
@@ -37,9 +38,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${newsreader.variable} ${plexMono.variable} min-h-screen bg-bench font-serif text-paper antialiased`}>
-        <Navbar />
-        <CustomCursor />
-        {children}
+        <BitProvider>
+          <Navbar />
+          <CustomCursor />
+          {children}
+        </BitProvider>
       </body>
     </html>
   );

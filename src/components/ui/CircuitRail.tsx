@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const sections = ["home", "about", "skills", "projects", "experiments", "contact"];
@@ -8,7 +8,6 @@ const sections = ["home", "about", "skills", "projects", "experiments", "contact
 export function CircuitRail() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  const reduceMotion = useReducedMotion();
   const [active, setActive] = useState("home");
 
   useEffect(() => {
@@ -37,8 +36,8 @@ export function CircuitRail() {
       <div className="relative flex h-full flex-col items-center justify-between">
         <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-paper/12" />
         <motion.div
-          className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 origin-top bg-copper/70"
-          style={{ scaleY: reduceMotion ? 1 : progress }}
+          className="rail-progress absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 origin-top bg-copper/70"
+          style={{ scaleY: progress }}
         />
         {sections.map((section) => {
           const isActive = section === active;

@@ -3,16 +3,20 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
 import { StatusLed } from "@/components/ui/StatusLed";
+import { BitSlot } from "@/components/bit/BitSlot";
 
 export function Projects() {
   return (
     <section id="projects" className="section-trace py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="max-w-2xl">
-          <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
-          <p className="mt-4 text-lg text-muted">
-            Things I&apos;ve built and continue to improve.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
+            <p className="mt-4 text-lg text-muted">
+              Things I&apos;ve built and continue to improve.
+            </p>
+          </div>
+          <BitSlot variant="projects" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
@@ -22,6 +26,7 @@ export function Projects() {
             return (
               <article
                 key={project.id}
+                data-project-card
                 className={`group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45 ${
                   wide ? "md:col-span-2 xl:col-span-3" : "xl:col-span-2"
                 }`}

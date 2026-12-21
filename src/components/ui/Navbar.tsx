@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Bot, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useBit } from "@/components/bit/BitProvider";
 
 const navItems = [
   { href: "/#home", label: "Home" },
@@ -15,6 +16,7 @@ const navItems = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { enabled, toggle } = useBit();
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-bench/90 backdrop-blur-sm">
@@ -37,6 +39,19 @@ export function Navbar() {
             </Link>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={enabled ? "Hide Bit character" : "Show Bit character"}
+          className="hidden min-h-11 items-center gap-2 rounded-md border border-paper/10 px-2 py-1 font-mono text-[10px] text-muted transition-colors hover:border-copper/50 hover:text-paper md:inline-flex"
+        >
+          <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+          Bit
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${enabled ? "bg-board" : "bg-paper/30"}`}
+          />
+        </button>
         <button
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-md border border-paper/15 text-paper md:hidden"
@@ -70,6 +85,18 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={enabled ? "Hide Bit character" : "Show Bit character"}
+              className="mt-2 flex min-h-11 items-center justify-between rounded-md border border-paper/10 px-3 font-mono text-xs text-paper/80"
+            >
+              <span className="flex items-center gap-2">
+                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+                Bit character
+              </span>
+              <span className={enabled ? "text-board" : "text-muted"}>{enabled ? "on" : "off"}</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

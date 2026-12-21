@@ -3,16 +3,20 @@ import { ArrowRight } from "lucide-react";
 import { experiments } from "@/data/portfolio";
 import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
 import { StatusLed } from "@/components/ui/StatusLed";
+import { BitSlot } from "@/components/bit/BitSlot";
 
 export function Experiments() {
   return (
     <section id="experiments" className="section-trace py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="max-w-2xl">
-          <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Experiments</h2>
-          <p className="mt-4 text-lg text-muted">
-            Prototypes, playgrounds, and technical detours.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Experiments</h2>
+            <p className="mt-4 text-lg text-muted">
+              Prototypes, playgrounds, and technical detours.
+            </p>
+          </div>
+          <BitSlot variant="experiments" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

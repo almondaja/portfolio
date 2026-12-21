@@ -53,13 +53,50 @@ Rencana disetujui pemilik sebelum coding.
 - CSS production menghasilkan kelas token (`text-copper`, `bg-bench`, `--color-copper`).
 - Screenshot, Lighthouse, dan aksesibilitas browser penuh masuk verifikasi akhir.
 
+## Tahap 3 — Karakter animasi "Bit"
+
+- [x] SVG orisinal: badan papan mikrokontroler, antena LED, layar wajah, pin, trace, dan kaki.
+- [x] Idle: bernapas halus, berkedip, LED antena berdenyut.
+- [x] Desktop: mata mengikuti kursor; Hero melambai dan menyapa sekali.
+- [x] Reaksi per section lewat `IntersectionObserver`:
+  - About: penasaran (alis/mata mutur).
+  - Skills: menyolder (lengan + ujung tembaga).
+  - Projects: menunjuk kartu yang di-hover (`data-project-card`).
+  - Experiments: kacamata lab.
+  - Contact: memegang amplop.
+- [x] Klik/Enter membuka dialog pendek yang bergantian; isi hanya dari `portfolio.ts`; Escape/close button; keyboard-accessible dan berlabel.
+- [x] Bit dimuat client-only lewat `BitSlot` + `next/dynamic` (`ssr: false`); halaman tetap SSR.
+- [x] Toggle Bit di Navbar/mobile menu; preferensi disimpan di `localStorage` key `audrey.bit.enabled` dengan `try/catch`.
+- [x] `prefers-reduced-motion`: pose statis, tanpa tracking cursor/scroll; animasi hanya `transform`/`opacity`; animasi dihentikan saat tab tidak aktif.
+- [x] Bit ditempatkan di slot header/panel agar tidak menutupi teks atau tombol; mobile 360px tanpa overflow.
+
+### Verifikasi Tahap 3
+
+- `npm run lint`: lolos, exit 0.
+- `npx tsc --noEmit`: lolos, exit 0.
+- `npm run build`: lolos, exit 0; 23 halaman.
+- Playwright Edge desktop:
+  - `BIT_COUNT=6`
+  - dialog terbuka, berganti pesan, dan tertutup dengan Escape.
+  - toggle hide/show berfungsi; `localStorage` `false` bertahan setelah reload.
+  - `OVERFLOW=0`, `ERRORS=[]`.
+- Playwright Edge mobile 360px + reduced motion:
+  - `MOBILE_BIT_COUNT=6`
+  - `REDUCED_MOTION=true`
+  - `MOBILE_OVERFLOW=0`
+  - `OVERLAPS=[]`
+  - `ERRORS=[]`.
+- Dev server: tidak ada error hydration/runtime; hanya warning filesystem lambat dari Next dev.
+
 ## Catatan keputusan
 
-- Tahap 2 mengikuti konsep "Meja Kerja IoT" yang disetujui pemilik; Bit belum dibuat (Tahap 3), hanya slot bench di Hero.
+- Bit menggunakan komponen klien terpisah (`src/components/bit/`) dan dimuat lazily; tidak menambah dependency.
+- Hero reveal dipindah ke CSS (`hero-reveal`) agar reduced motion tidak menyebabkan hydration mismatch; rail memakai override CSS `.rail-progress`.
+- Contact diperbaiki dengan `min-w-0` pada grid/flex agar link panjang tidak melebar di mobile.
+- Teks dialog Bit hanya memakai data dari `portfolio.ts`; tidak ada klaim baru.
 - Tidak ada dependency baru. Font Google diakses melalui `next/font/google`; build berhasil.
 - Teks subtitle Experiments dan Contact sudah dialihkan ke Inggris. Konten faktual dari `portfolio.ts` tidak diubah (masuk Tahap 4).
 - Tahap 1 hanya memperbaiki bug yang diminta; teks Indonesia di konten dan mismatch klaim PromptForge belum diubah (masuk Tahap 4).
-- Belum ada dependency baru.
 - `CustomCursor` tidak memakai state React per gerakan; posisi, hover, dan opacity memakai motion value. Native cursor dimatikan lewat class `custom-cursor-active` hanya setelah elemen kursor ter-render dan opacity > 0.
 
 ## Belum / perlu dari pemilik

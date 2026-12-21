@@ -1,55 +1,43 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import NextLink from "next/link";
 import { ArrowRight, GitBranch, Link as LucideLink, Mail } from "lucide-react";
+import { BitSlot } from "@/components/bit/BitSlot";
 import { personalInfo } from "@/data/portfolio";
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const reveal = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.65, delay },
-        };
-
   return (
     <section id="home" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
-          <motion.p
-            {...reveal(0)}
-            className="flex items-center gap-2 font-mono text-xs text-board"
+          <p
+            className="hero-reveal flex items-center gap-2 font-mono text-xs text-board"
+            style={{ animationDelay: "0ms" }}
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-board" />
             {personalInfo.availability}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            {...reveal(0.08)}
-            className="mt-5 max-w-[11ch] font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.88] tracking-[-0.03em] text-paper"
+          <h1
+            className="hero-reveal mt-5 max-w-[11ch] font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.88] tracking-[-0.03em] text-paper"
+            style={{ animationDelay: "80ms" }}
           >
             {personalInfo.name}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...reveal(0.16)}
-            className="mt-6 max-w-[30ch] font-serif text-2xl leading-tight text-paper/85 md:text-3xl"
+          <p
+            className="hero-reveal mt-6 max-w-[30ch] font-serif text-2xl leading-tight text-paper/85 md:text-3xl"
+            style={{ animationDelay: "160ms" }}
           >
             {personalInfo.tagline}
-          </motion.p>
+          </p>
 
-          <motion.p
-            {...reveal(0.24)}
-            className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted md:text-lg"
+          <p
+            className="hero-reveal mt-5 max-w-[62ch] text-base leading-relaxed text-muted md:text-lg"
+            style={{ animationDelay: "240ms" }}
           >
             {personalInfo.role}. {personalInfo.bio}
-          </motion.p>
+          </p>
 
-          <motion.div {...reveal(0.32)} className="mt-8 flex flex-wrap gap-3">
+          <div className="hero-reveal mt-8 flex flex-wrap gap-3" style={{ animationDelay: "320ms" }}>
             <NextLink
               href="#projects"
               className="inline-flex min-h-11 items-center gap-2 rounded-md bg-copper px-5 py-3 font-mono text-sm font-medium text-bench transition-colors hover:bg-paper"
@@ -62,11 +50,11 @@ export function Hero() {
             >
               Contact me
             </NextLink>
-          </motion.div>
+          </div>
 
-          <motion.div
-            {...reveal(0.4)}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted"
+          <div
+            className="hero-reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted"
+            style={{ animationDelay: "400ms" }}
           >
             <a
               href={`mailto:${personalInfo.email}`}
@@ -93,10 +81,10 @@ export function Hero() {
             >
               <LucideLink className="h-4 w-4" aria-hidden="true" /> LinkedIn
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div {...reveal(0.2)} className="lg:col-span-5" aria-hidden="true">
+        <div className="hero-reveal lg:col-span-5" style={{ animationDelay: "200ms" }}>
           <div className="bench-grid relative aspect-[5/4] overflow-hidden rounded-xl border border-paper/12 bg-panel">
             <svg
               viewBox="0 0 400 300"
@@ -120,8 +108,9 @@ export function Hero() {
               <span>{personalInfo.location}</span>
               <span className="h-2 w-2 rounded-full bg-copper" />
             </div>
+            <BitSlot variant="hero" className="absolute inset-0 flex items-center justify-center pb-4" />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
