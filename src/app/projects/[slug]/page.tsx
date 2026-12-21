@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ExternalLink, GitBranch } from "lucide-react";
 import { projects } from "@/data/portfolio";
+import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
+import { StatusLed } from "@/components/ui/StatusLed";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,32 +26,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-10">
-      <h2 className="text-xl font-bold text-white mb-4">{title}</h2>
-      {children}
+    <section className="border-t border-paper/10 pt-6">
+      <h2 className="font-serif text-2xl text-paper">{title}</h2>
+      <div className="mt-4 space-y-3 text-muted">{children}</div>
     </section>
   );
 }
 
 function DetailSkeleton() {
   return (
-    <div className="space-y-4" aria-hidden="true">
-      <div className="h-10 w-2/3 rounded-lg bg-white/10" />
-      <div className="h-5 w-full rounded bg-white/5" />
-      <div className="h-5 w-4/5 rounded bg-white/5" />
+    <div className="mt-8 space-y-4" aria-hidden="true">
+      <div className="h-12 w-2/3 rounded-lg border border-paper/10 bg-panel" />
+      <div className="h-5 w-full rounded bg-panel" />
+      <div className="h-5 w-4/5 rounded bg-panel" />
+      <div className="h-40 rounded-xl bg-panel" />
     </div>
   );
 }
 
 export default function ProjectPage({ params }: Props) {
   return (
-    <main className="min-h-screen pt-24 pb-16 px-6">
-      <div className="max-w-3xl mx-auto">
+    <main className="min-h-screen pb-20 pt-28 md:pt-32">
+      <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-8"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-paper"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to projects
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to projects
         </Link>
 
         <Suspense fallback={<DetailSkeleton />}>
@@ -65,74 +68,92 @@ async function ProjectDetails({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const timeline =
-    project.timeline ?? [];
-  const isCoursework = project.coursework === true;
-  const sectionTitle = isCoursework ? "Tugas" : project.status === "In Progress" ? "Proses build" : "Tahapan";
+  const timeline = project.timeline ?? [];
+  const sectionTitle =
+    project.coursework === true
+      ? "Coursework"
+      : project.status === "In Progress"
+        ? "Build log"
+        : "Timeline";
   const problems = project.problems ?? [];
   const solutions = project.solutions ?? [];
+  const status = project.status ?? (project.featured ? "Featured" : null);
 
   return (
     <>
-      <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">{project.name}</h1>
-      <p className="text-gray-400 leading-relaxed text-lg mb-8">{project.description}</p>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <h1 className="font-serif text-5xl leading-[0.95] tracking-[-0.02em] text-paper md:text-6xl">
+          {project.name}
+        </h1>
+        {status && <StatusLed status={status} />}
+      </div>
+      <p className="mt-6 max-w-[66ch] text-lg leading-relaxed text-muted md:text-xl">
+        {project.description}
+      </p>
 
-      <div className="flex flex-wrap gap-2 mb-10">
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-cyan-300"
-          >
-            {tech}
-          </span>
-        ))}
+      <div className="bench-grid mt-8 h-40 overflow-hidden rounded-xl border border-paper/10 bg-panel p-4 md:h-52">
+        <ProjectDiagram slug={project.slug} />
       </div>
 
-      {problems.length > 0 && (
-        <Section title="Problem">
-          <ul className="list-disc list-inside space-y-2 text-gray-400 leading-relaxed">
-            {problems.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used in this project">
+        {project.technologies.map((tech) => (
+          <li
+            key={tech}
+            className="rounded border border-paper/10 px-3 py-1.5 font-mono text-xs text-board"
+          >
+            {tech}
+          </li>
+        ))}
+      </ul>
 
-      {solutions.length > 0 && (
-        <Section title="Solution">
-          <ul className="list-disc list-inside space-y-2 text-gray-400 leading-relaxed">
-            {solutions.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <div className="mt-10 space-y-10">
+        {problems.length > 0 && (
+          <Section title="Problem">
+            <ul className="list-disc space-y-2 pl-5">
+              {problems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
-      {timeline.length > 0 && (
-        <Section title={sectionTitle}>
-          <ol className="relative border-l border-white/10 space-y-6 ml-3">
-            {timeline.map((step, i) => (
-              <li key={i} className="ml-6">
-                <span className="absolute -left-3 top-1 w-2 h-2 rounded-full bg-cyan-400" />
-                <span className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider">
-                  {step.title}
-                </span>
-                <span className="text-gray-400 leading-relaxed">{step.detail}</span>
-              </li>
-            ))}
-          </ol>
-        </Section>
-      )}
+        {solutions.length > 0 && (
+          <Section title="Solution">
+            <ul className="list-disc space-y-2 pl-5">
+              {solutions.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
-      <div className="flex flex-wrap gap-4">
+        {timeline.length > 0 && (
+          <Section title={sectionTitle}>
+            <ol className="space-y-5 border-l border-paper/15 pl-6">
+              {timeline.map((step, i) => (
+                <li key={i} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-copper"
+                  />
+                  <p className="font-mono text-xs text-board">{step.title}</p>
+                  <p className="mt-1 leading-relaxed">{step.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        )}
+      </div>
+
+      <div className="mt-10 flex flex-wrap gap-3 border-t border-paper/10 pt-8">
         {project.github && (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-paper/15 px-5 py-3 font-mono text-xs text-paper/85 transition-colors hover:border-copper"
           >
-            <GitBranch className="w-4 h-4" /> GitHub
+            <GitBranch className="h-4 w-4" aria-hidden="true" /> GitHub
           </a>
         )}
         {project.demo && (
@@ -140,9 +161,9 @@ async function ProjectDetails({ params }: Props) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black rounded-xl font-medium transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-copper px-5 py-3 font-mono text-xs font-medium text-bench transition-colors hover:bg-paper"
           >
-            Live Demo <ExternalLink className="w-4 h-4" />
+            Live demo <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         )}
       </div>

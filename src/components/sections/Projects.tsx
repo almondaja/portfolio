@@ -1,101 +1,99 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Code2, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { projects } from "@/data/portfolio";
+import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
+import { StatusLed } from "@/components/ui/StatusLed";
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-white mb-4"
-          >
-            Projects
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-400"
-          >
-            Things I&apos;ve built and continue to improve
-          </motion.p>
+    <section id="projects" className="section-trace py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="max-w-2xl">
+          <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
+          <p className="mt-4 text-lg text-muted">
+            Things I&apos;ve built and continue to improve.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 * (i % 3) }}
-              whileHover={{ y: -8 }}
-              className="group relative"
-            >
-              <div className="bg-gray-900 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300">
-                <div className="relative h-48 bg-gray-800 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                      <Code2 className="w-8 h-8" />
-                    </div>
-                  </div>
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
+          {projects.map((project) => {
+            const wide = project.featured && Boolean(project.demo);
+            const status = project.status ?? (project.featured ? "Featured" : null);
+            return (
+              <article
+                key={project.id}
+                className={`group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45 ${
+                  wide ? "md:col-span-2 xl:col-span-3" : "xl:col-span-2"
+                }`}
+              >
+                <div
+                  className={`bench-grid border-b border-paper/10 p-4 ${
+                    wide ? "h-44 md:h-48" : "h-36"
+                  }`}
+                >
+                  <ProjectDiagram
+                    slug={project.slug}
+                    className="transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transform-none"
+                  />
                 </div>
 
-                <div className="p-6">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
+                <div className="flex flex-1 flex-col p-5 md:p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-serif text-2xl leading-tight text-paper transition-colors group-hover:text-copper">
                       {project.name}
                     </h3>
-                    {project.status ? (
-                      <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
-                        {project.status}
-                      </span>
-                    ) : project.featured ? (
-                      <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
-                        Featured
-                      </span>
-                    ) : null}
+                    {status && (
+                      <div className="shrink-0 pt-1.5">
+                        <StatusLed status={status} />
+                      </div>
+                    )}
                   </div>
-                  <p className="text-gray-400 text-sm mb-6 line-clamp-3">{project.description}</p>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span key={tech} className="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-[10px] font-medium text-cyan-300 uppercase tracking-tighter">
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+
+                  <ul
+                    className="mt-5 flex flex-wrap gap-1.5"
+                    aria-label={`Technologies used in ${project.name}`}
+                  >
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded border border-paper/10 px-2 py-1 font-mono text-[10px] text-board"
+                      >
                         {tech}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                    {project.technologies.length > 4 && (
+                      <li className="rounded border border-paper/10 px-2 py-1 font-mono text-[10px] text-muted">
+                        +{project.technologies.length - 4}
+                      </li>
+                    )}
+                  </ul>
 
-                  <div className="flex gap-2">
+                  <div className="mt-6 flex gap-2">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="flex-1 py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors flex items-center justify-center gap-2"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-paper/15 px-3 py-2.5 font-mono text-xs text-paper/85 transition-colors hover:border-copper hover:text-paper"
                     >
-                      View Details <ArrowRight className="w-3 h-3" />
+                      View details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                     {project.demo && (
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-3 bg-cyan-500 rounded-xl text-sm font-medium text-black hover:bg-cyan-400 transition-colors flex items-center justify-center gap-2"
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md bg-copper px-3 py-2.5 font-mono text-xs font-medium text-bench transition-colors hover:bg-paper"
                       >
-                        Live Demo <ExternalLink className="w-3 h-3" />
+                        Live demo <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

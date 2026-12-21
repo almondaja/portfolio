@@ -1,84 +1,62 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { experiments } from "@/data/portfolio";
+import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
+import { StatusLed } from "@/components/ui/StatusLed";
 
 export function Experiments() {
   return (
-    <section id="experiments" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-white mb-4"
-          >
-            Experiments
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-400"
-          >
-            Prototypes, playgrounds, dan coba-coba teknis
-          </motion.p>
+    <section id="experiments" className="section-trace py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="max-w-2xl">
+          <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Experiments</h2>
+          <p className="mt-4 text-lg text-muted">
+            Prototypes, playgrounds, and technical detours.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {experiments.map((exp) => {
-            return (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 * exp.id }}
-                whileHover={{ y: -6 }}
-                className="group relative"
-              >
-                <div className="bg-gray-900 border border-white/10 rounded-2xl p-6 hover:border-white/30 transition-colors">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
-                      {exp.name}
-                    </h3>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                      exp.status === "Complete"
-                        ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                        : exp.status === "In Progress"
-                        ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
-                        : exp.status === "Prototype"
-                        ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
-                        : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                    }`}>
-                      {exp.status}
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-400 mb-6">{exp.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-[10px] font-medium text-cyan-300 uppercase tracking-tighter"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/experiments/${exp.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-                  >
-                    Explore <ArrowRight className="w-3 h-3" />
-                  </Link>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {experiments.map((exp) => (
+            <article
+              key={exp.id}
+              className="group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-board/50"
+            >
+              <div className="bench-dots h-28 border-b border-paper/10 p-3">
+                <ProjectDiagram
+                  slug={exp.slug}
+                  className="opacity-80 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transform-none"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-serif text-xl leading-tight text-paper transition-colors group-hover:text-board">
+                  {exp.name}
+                </h3>
+                <div className="mt-2">
+                  <StatusLed status={exp.status} />
                 </div>
-              </motion.div>
-            );
-          })}
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{exp.description}</p>
+
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {exp.technologies.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded border border-paper/10 px-2 py-1 font-mono text-[10px] text-board"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href={`/experiments/${exp.slug}`}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs text-board transition-colors hover:text-paper"
+                >
+                  Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

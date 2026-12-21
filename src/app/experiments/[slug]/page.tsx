@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { experiments } from "@/data/portfolio";
+import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
+import { StatusLed } from "@/components/ui/StatusLed";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,23 +26,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function DetailSkeleton() {
   return (
-    <div className="space-y-4" aria-hidden="true">
-      <div className="h-10 w-2/3 rounded-lg bg-white/10" />
-      <div className="h-5 w-full rounded bg-white/5" />
-      <div className="h-5 w-4/5 rounded bg-white/5" />
+    <div className="mt-8 space-y-4" aria-hidden="true">
+      <div className="h-12 w-2/3 rounded-lg border border-paper/10 bg-panel" />
+      <div className="h-5 w-full rounded bg-panel" />
+      <div className="h-5 w-4/5 rounded bg-panel" />
+      <div className="h-40 rounded-xl bg-panel" />
     </div>
   );
 }
 
 export default function ExperimentPage({ params }: Props) {
   return (
-    <main className="min-h-screen pt-24 pb-16 px-6">
-      <div className="max-w-3xl mx-auto">
+    <main className="min-h-screen pb-20 pt-28 md:pt-32">
+      <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/#experiments"
-          className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-8"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-paper"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to experiments
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to experiments
         </Link>
 
         <Suspense fallback={<DetailSkeleton />}>
@@ -58,24 +61,30 @@ async function ExperimentDetails({ params }: Props) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 mb-4">
-        <h1 className="text-3xl md:text-5xl font-bold text-white">{experiment.name}</h1>
-        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-          {experiment.status}
-        </span>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <h1 className="font-serif text-5xl leading-[0.95] tracking-[-0.02em] text-paper md:text-6xl">
+          {experiment.name}
+        </h1>
+        <StatusLed status={experiment.status} />
       </div>
-      <p className="text-gray-400 leading-relaxed text-lg mb-8">{experiment.description}</p>
+      <p className="mt-6 max-w-[66ch] text-lg leading-relaxed text-muted md:text-xl">
+        {experiment.description}
+      </p>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="bench-grid mt-8 h-40 overflow-hidden rounded-xl border border-paper/10 bg-panel p-4 md:h-52">
+        <ProjectDiagram slug={experiment.slug} />
+      </div>
+
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used in this experiment">
         {experiment.technologies.map((tech) => (
-          <span
+          <li
             key={tech}
-            className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-cyan-300"
+            className="rounded border border-paper/10 px-3 py-1.5 font-mono text-xs text-board"
           >
             {tech}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   );
 }
