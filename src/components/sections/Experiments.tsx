@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { experiments } from "@/data/portfolio";
 import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
 import { StatusLed } from "@/components/ui/StatusLed";
-import { BitSlot } from "@/components/bit/BitSlot";
 
 export function Experiments() {
   return (
@@ -16,7 +15,6 @@ export function Experiments() {
               Prototypes, playgrounds, and technical detours.
             </p>
           </div>
-          <BitSlot variant="experiments" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -1,5 +1,4 @@
 import { GitBranch, Link as LinkIcon, Mail, MapPin } from "lucide-react";
-import { BitSlot } from "@/components/bit/BitSlot";
 import { personalInfo } from "@/data/portfolio";
 
 const links = [
@@ -37,7 +36,6 @@ export function Contact() {
               Have a collaboration in mind, or just want to talk tech? Send a note.
             </p>
           </div>
-          <BitSlot variant="contact" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-8 min-w-0 rounded-xl border border-paper/10 bg-panel p-6 md:p-10">

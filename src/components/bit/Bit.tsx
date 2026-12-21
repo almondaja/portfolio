@@ -1,341 +1,693 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { useEffect, useId, useRef, useState } from "react";
+import { Pause, Play, Send, SkipForward, Square, Volume2, VolumeX, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { experiments, personalInfo, projects, skills } from "@/data/portfolio";
-import type { BitVariant } from "./types";
+import { answerBitQuestion, buildBitTour } from "./bitBrain";
+import type { BitKnowledge } from "./bitBrain";
+import { BitPortrait } from "./BitPortrait";
+import type { BitAnswer, BitMood, BitQuestionContext, BitSection } from "./types";
 
-const labels: Record<BitVariant, string> = {
-  hero: "Hero",
-  about: "About",
-  skills: "Skills",
-  projects: "Projects",
-  experiments: "Experiments",
-  contact: "Contact",
+const knowledge: BitKnowledge = { personalInfo, skills, projects, experiments };
+const tourItems = buildBitTour(knowledge);
+
+type TourRuntime = {
+  active: boolean;
+  index: number;
+  paused: boolean;
+  timer: number;
+  generation: number;
+  remaining: number;
+  startedAt: number;
+  duration: number;
+  items: ReturnType<typeof buildBitTour>;
+  language: "id" | "en";
 };
 
-function dialogMessages(variant: BitVariant): string[] {
-  switch (variant) {
-    case "hero":
-      return [personalInfo.tagline, `I'm ${personalInfo.name}.`];
-    case "about":
-      return [
-        `Curious about ${personalInfo.interests[0] ?? "technology"}.`,
-        personalInfo.interests.slice(1).join(" · "),
-      ];
-    case "skills":
-      return [
-        `${skills.programming[0]?.name ?? "Code"} + ${skills.tools[0]?.name ?? "tools"}.`,
-        skills.specializations.map((item) => item.name).join(", "),
-      ];
-    case "projects":
-      return [`${projects.length} projects on the bench.`, projects[0]?.name ?? "Projects"];
-    case "experiments":
-      return [`${experiments.length} experiments on the bench.`, experiments[0]?.name ?? "Experiments"];
-    case "contact":
-      return [personalInfo.email, personalInfo.availability];
-  }
+function protectedRects(root: HTMLElement): DOMRect[] {
+  return Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "a, button, input, textarea, select, p, h1, h2, h3, h4, li, [data-bit-protected]",
+    ),
+  )
+    .filter((element) => !root.contains(element) && !element.closest("[data-bit-root]"))
+    .map((element) => element.getBoundingClientRect())
+    .filter((rect) => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0);
 }
 
-export function Bit({ variant }: { variant: BitVariant }) {
-  const reduceMotion = useReducedMotion();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
-  const [open, setOpen] = useState(false);
-  const [messageIndex, setMessageIndex] = useState(-1);
-  const [hasWaved, setHasWaved] = useState(false);
-  const [pointing, setPointing] = useState(false);
-  const [pointDirection, setPointDirection] = useState<1 | -1>(1);
-  const dialogId = useId();
-  const messages = dialogMessages(variant);
-  const animated = inView && pageVisible && !reduceMotion;
+function overlap(rect: DOMRect, x: number, y: number, width: number, height: number): number {
+  const horizontal = Math.max(
+    0,
+    Math.min(rect.right, x + width + 8) - Math.max(rect.left, x - 8),
+  );
+  const vertical = Math.max(
+    0,
+    Math.min(rect.bottom, y + height + 8) - Math.max(rect.top, y - 8),
+  );
+  return horizontal * vertical;
+}
 
-  const eyeX = useMotionValue(0);
-  const eyeY = useMotionValue(0);
-  const eyeSpringX = useSpring(eyeX, { stiffness: 180, damping: 18 });
-  const eyeSpringY = useSpring(eyeY, { stiffness: 180, damping: 18 });
+function speechEngine(): SpeechSynthesis | null {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+  const engine = window.speechSynthesis;
+  return engine && typeof engine.cancel === "function" && typeof engine.speak === "function" ? engine : null;
+}
+
+export function Bit() {
+  const reduceMotion = useReducedMotion();
+  const reduced = reduceMotion === true;
+  const [section, setSection] = useState<BitSection>("hero");
+  const [night, setNight] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [answer, setAnswer] = useState<BitAnswer | null>(null);
+  const [mood, setMood] = useState<BitMood>("idle");
+  const [muted, setMuted] = useState(false);
+  const [caption, setCaption] = useState("");
+  const [tourActive, setTourActive] = useState(false);
+  const [tourIndex, setTourIndex] = useState(0);
+  const [tourCount, setTourCount] = useState(tourItems.length);
+  const [tourPaused, setTourPaused] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const previousRef = useRef<BitQuestionContext>(null);
+  const openRef = useRef(false);
+  const tourVisibleRef = useRef(false);
+  const mutedRef = useRef(false);
+  const mobileRef = useRef(false);
+  const mobilePausedUntil = useRef(0);
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const currentTargetRef = useRef({ x: 16, y: 100 });
+  const frameRef = useRef(0);
+  const idleTimerRef = useRef(0);
+  const tourMoveTimerRef = useRef(0);
+  const answerTimerRef = useRef(0);
+  const moodTimerRef = useRef(0);
+  const requestRef = useRef(0);
+  const speechRunRef = useRef(0);
+  const x = useMotionValue(16);
+  const y = useMotionValue(100);
+  const springX = useSpring(x, { stiffness: 180, damping: 24, mass: 0.7 });
+  const springY = useSpring(y, { stiffness: 180, damping: 24, mass: 0.7 });
+  const tourRuntime = useRef<TourRuntime>({
+    active: false,
+    index: 0,
+    paused: false,
+    timer: 0,
+    generation: 0,
+    remaining: 0,
+    startedAt: 0,
+    duration: 0,
+    items: tourItems,
+    language: "en",
+  });
+  const tourNextRef = useRef<(index: number, generation: number) => void>(() => {});
+
+  useEffect(() => { openRef.current = open; }, [open]);
+  useEffect(() => { tourVisibleRef.current = tourActive; }, [tourActive]);
+  useEffect(() => { mutedRef.current = muted; }, [muted]);
+
+  const stopSpeech = useCallback(() => {
+    speechRunRef.current += 1;
+    speechEngine()?.cancel();
+  }, []);
+
+  const speak = useCallback((text: string, language: "id" | "en", onEnd?: () => void) => {
+    const engine = speechEngine();
+    const run = ++speechRunRef.current;
+    if (
+      mutedRef.current ||
+      !engine ||
+      typeof SpeechSynthesisUtterance === "undefined"
+    ) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = language === "id" ? "id-ID" : "en-US";
+    if (onEnd) utterance.onend = () => {
+      if (speechRunRef.current === run) onEnd();
+    };
+    engine.cancel();
+    engine.speak(utterance);
+  }, []);
+
+  const moveTo = useCallback((anchorX: number, anchorY: number, corner = false, immediate = false) => {
+    const root = rootRef.current;
+    if (!root || document.hidden) return;
+    const width = root.offsetWidth || 64;
+    const height = root.offsetHeight || 108;
+    const margin = 8;
+    const maxX = Math.max(margin, window.innerWidth - width - margin);
+    const top = Math.min(76, Math.max(margin, window.innerHeight - height - margin));
+    const maxY = Math.max(top, window.innerHeight - height - margin);
+    const clampX = (value: number) => Math.min(maxX, Math.max(margin, value));
+    const clampY = (value: number) => Math.min(maxY, Math.max(top, value));
+    const corners = [
+      { x: margin, y: maxY },
+      { x: maxX, y: maxY },
+      { x: margin, y: top },
+      { x: maxX, y: top },
+    ];
+    const gap = 24;
+    const grid = [margin, (window.innerWidth - width) / 2, maxX].flatMap((x) =>
+      [top, (window.innerHeight - height) / 2, maxY].map((y) => ({ x, y })),
+    );
+    const candidates = [
+      ...(corner ? [] : [
+        { x: anchorX + gap, y: anchorY + gap },
+        { x: anchorX - width - gap, y: anchorY + gap },
+        { x: anchorX + gap, y: anchorY - height - gap },
+        { x: anchorX - width - gap, y: anchorY - height - gap },
+      ]),
+      ...corners,
+      ...grid,
+    ].map((point) => ({ x: clampX(point.x), y: clampY(point.y) }));
+    const obstacles = protectedRects(root);
+    const scoreAt = (candidate: { x: number; y: number }) => {
+      const collision = obstacles.reduce(
+        (total, rect) => total + overlap(rect, candidate.x, candidate.y, width, height),
+        0,
+      );
+      return {
+        ...candidate,
+        collision,
+        score: collision * 100 + Math.hypot(candidate.x - anchorX, candidate.y - anchorY),
+      };
+    };
+    let best = { x: corners[0].x, y: corners[0].y, score: Number.POSITIVE_INFINITY, collision: 0 };
+    for (const candidate of candidates) {
+      const scored = scoreAt(candidate);
+      if (scored.score < best.score) best = scored;
+    }
+    if (best.collision > 0) {
+      for (let scanX = margin; scanX <= maxX; scanX += 32) {
+        for (let scanY = top; scanY <= maxY; scanY += 32) {
+          const scored = scoreAt({ x: scanX, y: scanY });
+          if (scored.score < best.score) best = scored;
+        }
+      }
+    }
+    currentTargetRef.current = { x: best.x, y: best.y };
+    x.set(best.x);
+    y.set(best.y);
+    if (reduced || immediate) {
+      springX.jump(best.x);
+      springY.jump(best.y);
+    }
+    const canShow = best.collision === 0 || openRef.current || tourVisibleRef.current;
+    root.style.visibility = canShow ? "visible" : "hidden";
+  }, [reduced, springX, springY, x, y]);
+
+  const clearTourTimer = useCallback(() => {
+    if (tourRuntime.current.timer) window.clearTimeout(tourRuntime.current.timer);
+    tourRuntime.current.timer = 0;
+  }, []);
+
+  const stopTour = useCallback(() => {
+    const runtime = tourRuntime.current;
+    runtime.active = false;
+    runtime.paused = false;
+    runtime.generation += 1;
+    clearTourTimer();
+    if (tourMoveTimerRef.current) window.clearTimeout(tourMoveTimerRef.current);
+    tourMoveTimerRef.current = 0;
+    stopSpeech();
+    setTourActive(false);
+    setTourPaused(false);
+    setCaption("");
+    setMood("idle");
+  }, [clearTourTimer, stopSpeech]);
+
+  const playTourItem = useCallback((index: number, generation: number) => {
+    const runtime = tourRuntime.current;
+    if (!runtime.active || runtime.paused || runtime.generation !== generation) return;
+    const item = runtime.items[index];
+    if (!item) {
+      stopTour();
+      return;
+    }
+    runtime.index = index;
+    runtime.duration = Math.max(4000, item.text.length * 105);
+    runtime.remaining = runtime.duration;
+    runtime.startedAt = Date.now();
+    setTourIndex(index);
+    setCaption(item.text);
+    setMood("speaking");
+    const target = item.projectSlug
+      ? document.querySelector<HTMLElement>(`[data-project-slug="${item.projectSlug}"]`)
+      : document.getElementById(item.section === "hero" ? "home" : item.section);
+    target?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    if (tourMoveTimerRef.current) window.clearTimeout(tourMoveTimerRef.current);
+    tourMoveTimerRef.current = window.setTimeout(() => {
+      if (!runtime.active || runtime.generation !== generation) return;
+      const rect = target?.getBoundingClientRect();
+      if (reduced) moveTo(16, window.innerHeight - 120, true, true);
+      else if (rect) moveTo(rect.left + rect.width / 2, rect.top + Math.min(rect.height / 2, 120), false, true);
+    }, reduced ? 0 : 450);
+    speak(item.text, runtime.language, () => {
+      if (!runtime.active || runtime.generation !== generation || runtime.paused) return;
+      clearTourTimer();
+      tourNextRef.current(index + 1, generation);
+    });
+    clearTourTimer();
+    runtime.timer = window.setTimeout(() => {
+      tourNextRef.current(index + 1, generation);
+    }, runtime.duration);
+  }, [clearTourTimer, moveTo, reduced, speak, stopTour]);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
+    tourNextRef.current = playTourItem;
+  }, [playTourItem]);
 
+  const startTour = () => {
+    const language = previousRef.current?.language ?? "en";
+    const items = buildBitTour(knowledge, language);
+    requestRef.current += 1;
+    if (answerTimerRef.current) window.clearTimeout(answerTimerRef.current);
+    if (moodTimerRef.current) window.clearTimeout(moodTimerRef.current);
+    answerTimerRef.current = 0;
+    moodTimerRef.current = 0;
+    const runtime = tourRuntime.current;
+    runtime.generation += 1;
+    runtime.active = true;
+    runtime.paused = false;
+    runtime.index = 0;
+    runtime.items = items;
+    runtime.language = language;
+    setTourCount(items.length);
+    setTourActive(true);
+    setTourPaused(false);
+    setOpen(false);
+    setAnswer(null);
+    setMood("idle");
+    playTourItem(0, runtime.generation);
+  };
+
+  const pauseTour = () => {
+    const runtime = tourRuntime.current;
+    if (!runtime.active) return;
+    runtime.paused = !runtime.paused;
+    setTourPaused(runtime.paused);
+    if (runtime.paused) {
+      clearTourTimer();
+      runtime.remaining = Math.max(0, runtime.remaining - (Date.now() - runtime.startedAt));
+      speechEngine()?.pause();
+    } else {
+      runtime.startedAt = Date.now();
+      if (!mutedRef.current) speechEngine()?.resume();
+      clearTourTimer();
+      runtime.timer = window.setTimeout(() => {
+        tourNextRef.current(runtime.index + 1, runtime.generation);
+      }, runtime.remaining);
+    }
+  };
+
+  const skipTour = () => {
+    const runtime = tourRuntime.current;
+    if (!runtime.active) return;
+    clearTourTimer();
+    stopSpeech();
+    runtime.paused = false;
+    setTourPaused(false);
+    const next = runtime.index + 1;
+    if (next >= runtime.items.length) stopTour();
+    else playTourItem(next, runtime.generation);
+  };
+
+  const toggleMute = () => {
+    const next = !mutedRef.current;
+    mutedRef.current = next;
+    setMuted(next);
+    if (next) {
+      stopSpeech();
+    } else if (tourRuntime.current.active && !tourRuntime.current.paused) {
+      const item = tourRuntime.current.items[tourRuntime.current.index];
+      if (item) speak(item.text, tourRuntime.current.language);
+    } else if (answer) {
+      speak(answer.text, answer.language);
+    }
+  };
+
+  const closePanel = useCallback(() => {
+    requestRef.current += 1;
+    if (answerTimerRef.current) window.clearTimeout(answerTimerRef.current);
+    if (moodTimerRef.current) window.clearTimeout(moodTimerRef.current);
+    answerTimerRef.current = 0;
+    moodTimerRef.current = 0;
+    stopSpeech();
+    setOpen(false);
+    setInput("");
+    setAnswer(null);
+    setMood("idle");
+    buttonRef.current?.focus();
+  }, [stopSpeech]);
+
+  const ask = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const question = input.trim();
+    if (!question) return;
+    const request = ++requestRef.current;
+    const result = answerBitQuestion(question, knowledge, previousRef.current);
+    previousRef.current = {
+      projectSlug: result.projectSlug,
+      section: result.section,
+      language: result.language,
+    };
+    setOpen(true);
+    setAnswer(null);
+    setCaption("");
+    setMood("thinking");
+    if (answerTimerRef.current) window.clearTimeout(answerTimerRef.current);
+    if (moodTimerRef.current) window.clearTimeout(moodTimerRef.current);
+    answerTimerRef.current = window.setTimeout(() => {
+      if (requestRef.current !== request) return;
+      setAnswer(result);
+      setMood(result.mood === "answer" ? "speaking" : "confused");
+      speak(result.text, result.language);
+      moodTimerRef.current = window.setTimeout(() => setMood("idle"), 1800);
+    }, 350);
+  };
+
+  useEffect(() => {
+    const place = () => moveTo(reduced ? 16 : window.innerWidth - 100, window.innerHeight - 120, reduced);
+    const frame = requestAnimationFrame(place);
+    window.addEventListener("resize", place);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", place);
+    };
+  }, [moveTo, reduced]);
+
+  useEffect(() => {
+    let frame = 0;
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (reduced || (!open && !tourActive)) {
+          moveTo(16, window.innerHeight - 120, true, true);
+        } else {
+          moveTo(pointerRef.current.x || window.innerWidth - 100, pointerRef.current.y || window.innerHeight - 120, false, true);
+        }
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, tourActive, reduced, moveTo, answer, mood, tourIndex]);
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    if (!elements.length || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        setInView(entry.isIntersecting);
-        if (!entry.isIntersecting) setPointing(false);
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) {
+          const id = visible.target.id;
+          setSection(id === "home" ? "hero" : (id as BitSection));
+        }
       },
-      { threshold: 0.25 }
+      { rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
     );
-
-    observer.observe(root);
+    elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const onVisibility = () => setPageVisible(!document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
+    const update = () => {
+      const hour = new Date().getHours();
+      setNight(hour >= 18 || hour < 6);
+    };
+    update();
+    const timer = window.setInterval(update, 60_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || !inView) return;
-
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = rootRef.current?.getBoundingClientRect();
-      if (!rect) return;
-
-      const dx = event.clientX - (rect.left + rect.width / 2);
-      const dy = event.clientY - (rect.top + rect.height / 2);
-      const distance = Math.max(1, Math.hypot(dx, dy));
-      const pull = Math.min(1, 60 / distance);
-
-      eyeX.set((dx / distance) * 3 * pull);
-      eyeY.set((dy / distance) * 3 * pull);
+    const onVisibility = () => {
+      const visible = !document.hidden;
+      setPageVisible(visible);
+      const runtime = tourRuntime.current;
+      if (!visible) {
+        clearTourTimer();
+        stopSpeech();
+        if (runtime.active && !runtime.paused) {
+          runtime.paused = true;
+          runtime.remaining = Math.max(0, runtime.remaining - (Date.now() - runtime.startedAt));
+          setTourPaused(true);
+        }
+      }
     };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [clearTourTimer, stopSpeech]);
 
+  useEffect(() => {
+    if (reduced) return;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || document.hidden || mobileRef.current || openRef.current || tourVisibleRef.current) return;
+      pointerRef.current = { x: event.clientX, y: event.clientY };
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+      const rect = rootRef.current?.getBoundingClientRect();
+      if (rect) {
+        const distance = Math.hypot(
+          event.clientX - (rect.left + rect.width / 2),
+          event.clientY - (rect.top + rect.height / 2),
+        );
+        if (distance < 110) {
+          currentTargetRef.current = { x: rect.left, y: rect.top };
+          x.set(rect.left);
+          y.set(rect.top);
+          springX.jump(rect.left);
+          springY.jump(rect.top);
+          return;
+        }
+      }
+      idleTimerRef.current = window.setTimeout(() => {
+        x.set(currentTargetRef.current.x);
+        y.set(currentTargetRef.current.y);
+        springX.jump(currentTargetRef.current.x);
+        springY.jump(currentTargetRef.current.y);
+      }, 700);
+      if (frameRef.current) return;
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = 0;
+        moveTo(pointerRef.current.x, pointerRef.current.y);
+      });
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
-      eyeX.set(0);
-      eyeY.set(0);
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
     };
-  }, [eyeX, eyeY, inView, reduceMotion]);
+  }, [moveTo, reduced, x, y, springX, springY]);
 
   useEffect(() => {
-    if (variant !== "projects" || reduceMotion || !inView) return;
-
-    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-card]"));
-    if (cards.length === 0) return;
-
-    const enter = (event: Event) => {
-      const card = event.currentTarget as HTMLElement;
-      const cardRect = card.getBoundingClientRect();
-      const bitRect = rootRef.current?.getBoundingClientRect();
-      if (!bitRect) return;
-
-      const cardCenter = cardRect.left + cardRect.width / 2;
-      const bitCenter = bitRect.left + bitRect.width / 2;
-      setPointDirection(cardCenter < bitCenter ? -1 : 1);
-      setPointing(true);
+    const media = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    const update = () => {
+      mobileRef.current = media.matches;
+      if (media.matches && !reduced) moveTo(window.innerWidth - 80, window.innerHeight - 120);
     };
-    const leave = () => setPointing(false);
-
-    cards.forEach((card) => {
-      card.addEventListener("pointerenter", enter);
-      card.addEventListener("pointerleave", leave);
-    });
-
+    update();
+    media.addEventListener("change", update);
+    const timer = window.setInterval(() => {
+      if (
+        !mobileRef.current || reduced || document.hidden ||
+        Date.now() < mobilePausedUntil.current || openRef.current || tourVisibleRef.current ||
+        document.activeElement instanceof HTMLInputElement ||
+        document.activeElement instanceof HTMLTextAreaElement
+      ) return;
+      const anchors = [
+        { x: 36, y: window.innerHeight - 120 },
+        { x: window.innerWidth - 36, y: window.innerHeight - 120 },
+        { x: window.innerWidth - 36, y: 120 },
+        { x: 36, y: 120 },
+      ];
+      const anchor = anchors[Math.floor(Date.now() / 4500) % anchors.length];
+      moveTo(anchor.x, anchor.y);
+    }, 4500);
+    const pause = () => {
+      mobilePausedUntil.current = Date.now() + 6000;
+      const rect = rootRef.current?.getBoundingClientRect();
+      if (rect) {
+        currentTargetRef.current = { x: rect.left, y: rect.top };
+        x.set(rect.left);
+        y.set(rect.top);
+        springX.jump(rect.left);
+        springY.jump(rect.top);
+      }
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) pause();
+    };
+    document.addEventListener("pointerdown", pause);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
-      cards.forEach((card) => {
-        card.removeEventListener("pointerenter", enter);
-        card.removeEventListener("pointerleave", leave);
-      });
+      media.removeEventListener("change", update);
+      window.clearInterval(timer);
+      document.removeEventListener("pointerdown", pause);
+      document.removeEventListener("focusin", onFocusIn);
     };
-  }, [inView, reduceMotion, variant]);
+  }, [moveTo, reduced, x, y, springX, springY]);
 
-  const activate = () => {
-    setOpen(true);
-    setMessageIndex((index) => (index + 1 + messages.length) % messages.length);
-  };
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (tourRuntime.current.active) stopTour();
+      else if (openRef.current) closePanel();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [closePanel, stopTour]);
+
+  useEffect(() => () => {
+    tourRuntime.current.active = false;
+    tourRuntime.current.generation += 1;
+    clearTourTimer();
+    if (tourMoveTimerRef.current) window.clearTimeout(tourMoveTimerRef.current);
+    if (answerTimerRef.current) window.clearTimeout(answerTimerRef.current);
+    if (moodTimerRef.current) window.clearTimeout(moodTimerRef.current);
+    stopSpeech();
+  }, [clearTourTimer, stopSpeech]);
 
   return (
-    <div
+    <motion.div
       ref={rootRef}
-      className="relative flex w-36 flex-col items-center sm:w-40"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setOpen(false);
+      data-bit-root
+      className="pointer-events-none fixed left-0 top-0 z-40"
+      style={{
+        x: springX,
+        y: springY,
+        width: open || tourActive ? "min(320px, calc(100vw - 16px))" : "5rem",
+        height: "auto",
+        maxHeight: "calc(100vh - 16px)",
+        overflowY: open || tourActive ? "auto" : "visible",
+        transformOrigin: "top left",
+        maxWidth: "calc(100vw - 16px)",
+        minWidth: open || tourActive ? 0 : "5rem",
       }}
     >
-      <button
-        type="button"
-        onClick={activate}
-        aria-label={`Bit, ${labels[variant]}`}
-        aria-expanded={open}
-        aria-controls={open ? dialogId : undefined}
-        className="block rounded-md"
-      >
-        <svg viewBox="0 0 120 140" className="w-24 overflow-visible sm:w-28" aria-hidden="true">
-          <motion.g
-            animate={animated ? { y: [0, -1.5, 0] } : { y: 0 }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+      <div className="relative z-0 flex w-20 flex-col items-center">
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={() => {
+            if (tourRuntime.current.active) stopTour();
+            setOpen(true);
+            setMood("idle");
+            window.setTimeout(() => inputRef.current?.focus(), 50);
+          }}
+          aria-label="Bit, ask about Audrey"
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          className="pointer-events-auto block w-20 rounded-md"
+        >
+          <motion.div
+            animate={pageVisible && !reduced ? { y: [0, -2, 0] } : { y: 0 }}
+            transition={{ duration: 3.4, repeat: pageVisible && !reduced ? Infinity : 0, ease: "easeInOut" }}
           >
-            <path d="M60 26 V10" stroke="var(--color-board)" strokeWidth="2" strokeLinecap="round" />
-            <motion.circle
-              cx="60"
-              cy="8"
-              r="4"
-              fill="var(--color-copper)"
-              animate={animated ? { opacity: [0.45, 1, 0.45] } : { opacity: 0.75 }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-
-            <rect
-              x="18"
-              y="28"
-              width="84"
-              height="88"
-              rx="10"
-              fill="var(--color-panel)"
-              stroke="var(--color-board)"
-              strokeWidth="2"
-            />
-            <g stroke="var(--color-board)" strokeWidth="2" strokeLinecap="round" opacity="0.8">
-              <path d="M18 48 H10 M18 64 H10 M18 80 H10 M18 96 H10" />
-              <path d="M102 48 H110 M102 64 H110 M102 80 H110 M102 96 H110" />
-            </g>
-            <g fill="none" stroke="var(--color-board)" strokeWidth="1.5" opacity="0.45">
-              <path d="M30 46 H48 V54 H72" />
-              <path d="M30 100 H42 V92 H70" />
-              <path d="M90 46 H78 V54" />
-            </g>
-
-            <rect
-              x="30"
-              y="42"
-              width="60"
-              height="38"
-              rx="6"
-              fill="var(--color-bench)"
-              stroke="var(--color-paper)"
-              strokeOpacity="0.25"
-            />
-            <motion.g style={{ x: eyeSpringX, y: eyeSpringY }}>
-              <motion.g
-                animate={animated ? { scaleY: [1, 1, 0.1, 1, 1] } : { scaleY: 1 }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  times: [0, 0.45, 0.5, 0.55, 1],
-                  ease: "easeInOut",
-                }}
-              >
-                <circle cx="46" cy="58" r="4" fill="var(--color-board)" />
-                <circle cx="74" cy="58" r="4" fill="var(--color-board)" />
-              </motion.g>
-            </motion.g>
-
-            {variant === "experiments" ? (
-              <g fill="none" stroke="var(--color-copper)" strokeWidth="2">
-                <circle cx="46" cy="58" r="8" />
-                <circle cx="74" cy="58" r="8" />
-                <path d="M38 58 H30 M82 58 H90 M54 58 H66" />
-                <path d="M42 54 L48 50 M70 54 L76 50" opacity="0.5" />
-              </g>
-            ) : variant === "about" ? (
-              <g>
-                <path
-                  d="M40 50 L50 48 M70 48 L80 50"
-                  stroke="var(--color-copper)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="60" cy="70" r="2.5" fill="none" stroke="var(--color-copper)" strokeWidth="1.5" />
-              </g>
-            ) : (
-              <path
-                d="M54 70 Q60 74 66 70"
-                fill="none"
-                stroke="var(--color-copper)"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            )}
-            {variant === "contact" ? (
-              <g>
-                <path d="M18 72 H8 V64" fill="none" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <rect
-                  x="2"
-                  y="54"
-                  width="18"
-                  height="12"
-                  rx="2"
-                  fill="var(--color-panel)"
-                  stroke="var(--color-copper)"
-                  strokeWidth="1.5"
-                />
-                <path d="M2 54 L11 61 L20 54" fill="none" stroke="var(--color-copper)" strokeWidth="1.5" />
-              </g>
-            ) : (
-              <>
-                <path d="M18 72 H8" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="8" cy="72" r="3" fill="var(--color-board)" />
-              </>
-            )}
-
-            {variant === "hero" ? (
-              <motion.g
-                style={{ transformBox: "fill-box", transformOrigin: "left center" }}
-                animate={animated && !hasWaved ? { rotate: [0, -38, 12, -24, 0] } : { rotate: 0 }}
-                transition={{ duration: 1.2, delay: 0.6, ease: "easeInOut" }}
-                onAnimationComplete={() => {
-                  if (animated && !hasWaved) setHasWaved(true);
-                }}
-              >
-                <path d="M102 72 H114" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="114" cy="72" r="3" fill="var(--color-copper)" />
-              </motion.g>
-            ) : variant === "skills" ? (
-              <motion.g
-                style={{ transformBox: "fill-box", transformOrigin: "left center" }}
-                animate={animated ? { rotate: [0, -7, 0] } : { rotate: 0 }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <path d="M102 72 L112 62" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <path d="M112 62 L118 56" stroke="var(--color-copper)" strokeWidth="2" strokeLinecap="round" />
-                <motion.circle
-                  cx="118"
-                  cy="56"
-                  r="1.5"
-                  fill="var(--color-copper)"
-                  animate={animated ? { opacity: [0.4, 1, 0.4] } : { opacity: 0.7 }}
-                  transition={{ duration: 1.2, repeat: Infinity }}
-                />
-              </motion.g>
-            ) : variant === "projects" ? (
-              <motion.g
-                style={{ transformBox: "fill-box", transformOrigin: "left center" }}
-                animate={{ rotate: pointing ? -18 : 0, scaleX: pointing ? pointDirection : 1 }}
-                transition={{ duration: 0.25 }}
-              >
-                <path d="M102 72 H116" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="116" cy="72" r="3" fill="var(--color-copper)" />
-              </motion.g>
-            ) : (
-              <>
-                <path d="M102 72 H114" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="114" cy="72" r="3" fill="var(--color-board)" />
-              </>
-            )}
-
-            <path d="M34 116 V124 M86 116 V124" stroke="var(--color-board)" strokeWidth="3" strokeLinecap="round" />
-          </motion.g>
-        </svg>
-      </button>
+            <BitPortrait section={section} mood={mood} night={night} className="w-16" />
+          </motion.div>
+        </button>
+        <button
+          type="button"
+          onClick={startTour}
+          aria-label="Start Bit tour"
+          className="pointer-events-auto mt-1 min-h-9 w-full rounded border border-paper/15 bg-bench/90 px-2 font-mono text-[10px] text-paper shadow-sm transition-colors hover:border-copper hover:text-copper"
+        >
+          Tour
+        </button>
+      </div>
       {open && (
         <div
-          id={dialogId}
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-2 w-full max-w-[180px] rounded-md border border-paper/15 bg-bench p-2 text-left font-mono text-[10px] leading-relaxed text-paper shadow-lg"
+          id={panelId}
+          role="dialog"
+          aria-label="Ask Bit"
+          className="pointer-events-auto relative z-10 mt-2 w-full max-w-[min(320px,calc(100vw - 16px))] rounded-md border border-paper/15 bg-bench p-3 text-left shadow-xl"
         >
-          <div className="flex items-start justify-between gap-2">
-            <p>{messages[Math.max(0, messageIndex)]}</p>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close Bit dialog"
-              className="shrink-0 rounded px-1 text-xs text-muted transition-colors hover:text-paper"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] text-board">Ask Bit</span>
+              <div className="flex gap-1">
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? "Unmute Bit" : "Mute Bit"}
+                  className="inline-flex min-h-9 min-w-9 items-center justify-center rounded text-muted transition-colors hover:text-paper"
+                >
+                  {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={closePanel}
+                  aria-label="Close Bit dialog"
+                  className="inline-flex min-h-9 min-w-9 items-center justify-center rounded text-muted transition-colors hover:text-paper"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <form onSubmit={ask} className="mt-2 flex gap-2">
+              <input
+                ref={inputRef}
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                autoComplete="off"
+                placeholder="Ask about Audrey..."
+                aria-label="Question for Bit"
+                className="min-w-0 flex-1 rounded border border-paper/15 bg-panel px-2 py-2 font-mono text-xs text-paper placeholder:text-muted focus:border-copper"
+              />
+              <button
+                type="submit"
+                aria-label="Send question"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded bg-copper text-bench transition-colors hover:bg-paper"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+            {mood === "thinking" && <p role="status" className="mt-2 font-mono text-[10px] text-muted">Thinking...</p>}
+            {answer && (
+              <div role="status" aria-live="polite" aria-atomic="true" className="mt-2 rounded border border-board/20 bg-panel p-2">
+                <p className="text-xs leading-relaxed text-paper">{answer.text}</p>
+              </div>
+            )}
           </div>
-        </div>
-      )}
-    </div>
+        )}
+        {tourActive && (
+          <div className="pointer-events-auto mt-2 w-full rounded-md border border-paper/15 bg-bench p-3 text-left shadow-xl">
+            <div className="flex items-start justify-between gap-2">
+              <p role="status" aria-live="polite" aria-atomic="true" className="text-xs leading-relaxed text-paper">
+                {caption || `Tour ${tourIndex + 1}/${tourCount}`}
+              </p>
+              <button
+                type="button"
+                onClick={stopTour}
+                aria-label="Close Bit tour"
+                className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded text-muted hover:text-paper"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              <button type="button" onClick={pauseTour} aria-label={tourPaused ? "Resume tour" : "Pause tour"} className="inline-flex min-h-9 items-center gap-1 rounded border border-paper/15 px-2 font-mono text-[10px] text-paper hover:border-copper">
+                {tourPaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+                {tourPaused ? "Resume" : "Pause"}
+              </button>
+              <button type="button" onClick={skipTour} aria-label="Skip tour item" className="inline-flex min-h-9 items-center gap-1 rounded border border-paper/15 px-2 font-mono text-[10px] text-paper hover:border-copper">
+                <SkipForward className="h-3 w-3" aria-hidden="true" /> Skip
+              </button>
+              <button type="button" onClick={stopTour} aria-label="Stop tour" className="inline-flex min-h-9 items-center gap-1 rounded border border-paper/15 px-2 font-mono text-[10px] text-paper hover:border-copper">
+                <Square className="h-3 w-3" aria-hidden="true" /> Stop
+              </button>
+              <button type="button" onClick={toggleMute} aria-label={muted ? "Unmute tour" : "Mute tour"} className="inline-flex min-h-9 items-center gap-1 rounded border border-paper/15 px-2 font-mono text-[10px] text-paper hover:border-copper">
+                {muted ? <VolumeX className="h-3 w-3" aria-hidden="true" /> : <Volume2 className="h-3 w-3" aria-hidden="true" />}
+                {muted ? "Unmute" : "Mute"}
+              </button>
+            </div>
+            <p className="mt-2 font-mono text-[10px] text-muted">{tourIndex + 1} / {tourCount}</p>
+          </div>
+        )}
+    </motion.div>
   );
 }

@@ -1,6 +1,5 @@
 import NextLink from "next/link";
 import { ArrowRight, GitBranch, Link as LucideLink, Mail } from "lucide-react";
-import { BitSlot } from "@/components/bit/BitSlot";
 import { personalInfo } from "@/data/portfolio";
 
 export function Hero() {
@@ -108,7 +107,6 @@ export function Hero() {
               <span>{personalInfo.location}</span>
               <span className="h-2 w-2 rounded-full bg-copper" />
             </div>
-            <BitSlot variant="hero" className="absolute inset-0 flex items-center justify-center pb-4" />
           </div>
         </div>
       </div>

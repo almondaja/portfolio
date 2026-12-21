@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { StatusLed } from "@/components/ui/StatusLed";
-import { BitSlot } from "@/components/bit/BitSlot";
 import { ProjectCard } from "./ProjectCard";
 
 export function Projects() {
@@ -20,7 +19,6 @@ export function Projects() {
               Things I&apos;ve built and continue to improve.
             </p>
           </div>
-          <BitSlot variant="projects" className="w-36 shrink-0 sm:w-48" />
         </div>
 
         <div className="mt-10">
@@ -50,6 +48,7 @@ export function Projects() {
               <li
                 key={project.id}
                 data-project-card
+                data-project-slug={project.slug}
                 className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
               >
                 <div className="min-w-0">

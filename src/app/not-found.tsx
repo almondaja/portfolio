@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Bit } from "@/components/bit/Bit";
+import { BitPortrait } from "@/components/bit/BitPortrait";
 
 export default function NotFound() {
   return (
@@ -14,7 +14,7 @@ export default function NotFound() {
         </p>
 
         <div className="mx-auto mt-7 flex max-w-xs items-center justify-center gap-4">
-          <div className="w-36 shrink-0"><Bit variant="hero" /></div>
+          <div className="w-36 shrink-0"><BitPortrait section="hero" className="w-full" /></div>
           <svg className="h-20 w-24 shrink-0 text-copper" viewBox="0 0 96 72" fill="none" role="img" aria-labelledby="cable-title">
             <title id="cable-title">Bit’s cable is disconnected</title>
             <path d="M0 36h23c8 0 8-12 16-12h9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />

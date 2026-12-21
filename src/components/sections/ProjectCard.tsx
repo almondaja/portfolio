@@ -8,6 +8,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return (
     <article
       data-project-card
+      data-project-slug={project.slug}
       className="group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45"
     >
       <div
