@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Code, Laptop, Zap, Terminal } from "lucide-react";
+import { personalInfo } from "@/data/portfolio";
 
 export function About() {
   return (
@@ -46,10 +47,7 @@ export function About() {
                 transition={{ delay: 0.2 }}
                 className="text-gray-400 leading-relaxed text-lg mb-8"
               >
-                I&apos;m an Informatics student who enjoys exploring technology,
-                experimenting with new tools, and building things with code. I&apos;m
-                particularly interested in software development, AI, automation,
-                and IoT.
+                {personalInfo.bio}
               </motion.p>
             </div>
 

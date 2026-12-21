@@ -22,7 +22,7 @@ export function Hero() {
           className="flex flex-col items-center justify-center text-center gap-8"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium uppercase tracking-wider">
-            Available for opportunities
+            {personalInfo.availability}
           </span>
 
           <motion.h1
@@ -31,7 +31,7 @@ export function Hero() {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight"
           >
-            Hey, I&apos;m <span className="text-cyan-400">Audrey.</span>
+            Hey, I&apos;m <span className="text-cyan-400">{personalInfo.name}.</span>
           </motion.h1>
 
           <motion.p
@@ -40,8 +40,7 @@ export function Hero() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="mt-4 text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed"
           >
-            Informatics student exploring technology, building things with code, and
-            experimenting with AI, automation, and IoT.
+            {personalInfo.bio}
           </motion.p>
 
           <motion.div
@@ -64,7 +63,7 @@ export function Hero() {
             </NextLink>
           </motion.div>
 
-          <div className="mt-8 flex items-center gap-6 opacity-50 group-hover:opacity-100 transition-opacity">
+          <div className="mt-8 flex items-center gap-6 opacity-50 hover:opacity-100 focus-within:opacity-100 transition-opacity">
             <a href={`mailto:${personalInfo.email}`} className="group relative" aria-label="Email">
               <Mail className="w-5 h-5 text-white group-hover:text-cyan-400 transition-colors" />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">

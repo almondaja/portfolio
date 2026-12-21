@@ -24,11 +24,8 @@
   }
 }
 
-/* ponytail: custom cursor only when JS cursor is rendered (desktop + no reduced motion) */
-@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body,
-  a,
-  button {
-    cursor: none;
-  }
+/* Native cursor is hidden only while CustomCursor has rendered and is visible. */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
 }

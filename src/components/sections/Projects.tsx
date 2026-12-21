@@ -54,16 +54,15 @@ export function Projects() {
                     <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
                       {project.name}
                     </h3>
-                    {project.featured && (
-                        <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
-                          {project.status === "In Progress" ? "In Progress" : "Featured"}
-                        </span>
-                      )}
-                      {project.status && project.status !== "In Progress" && (
-                        <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
-                          {project.status}
-                        </span>
-                      )}
+                    {project.status ? (
+                      <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
+                        {project.status}
+                      </span>
+                    ) : project.featured ? (
+                      <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
+                        Featured
+                      </span>
+                    ) : null}
                   </div>
                   <p className="text-gray-400 text-sm mb-6 line-clamp-3">{project.description}</p>
 
