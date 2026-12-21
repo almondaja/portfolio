@@ -52,12 +52,14 @@ export function Experiments() {
                   ))}
                 </ul>
 
-                <Link
-                  href={`/experiments/${exp.slug}`}
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs text-board transition-colors hover:text-paper"
-                >
-                  Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                {exp.notes && exp.notes.length > 0 && (
+                  <Link
+                    href={`/experiments/${exp.slug}`}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs text-board transition-colors hover:text-paper"
+                  >
+                    Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </article>
           ))}

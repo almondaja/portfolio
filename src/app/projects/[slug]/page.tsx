@@ -77,7 +77,7 @@ async function ProjectDetails({ params }: Props) {
         : "Timeline";
   const problems = project.problems ?? [];
   const solutions = project.solutions ?? [];
-  const status = project.status ?? (project.featured ? "Featured" : null);
+  const status = project.status;
 
   return (
     <>

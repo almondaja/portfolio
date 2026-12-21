@@ -9,10 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...experiments.map((e) => ({
-      url: `${siteUrl}/experiments/${e.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    ...experiments
+      .filter((experiment) => (experiment.notes?.length ?? 0) > 0)
+      .map((e) => ({
+        url: `${siteUrl}/experiments/${e.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
   ];
 }

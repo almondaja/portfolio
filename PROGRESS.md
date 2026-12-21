@@ -88,6 +88,30 @@ Rencana disetujui pemilik sebelum coding.
   - `ERRORS=[]`.
 - Dev server: tidak ada error hydration/runtime; hanya warning filesystem lambat dari Next dev.
 
+## Tahap 4 — Isi dan kejujuran konten
+
+- [x] Konten proyek di `portfolio.ts` diterjemahkan ke Inggris, termasuk nama display proyek.
+- [x] FlowState, GhostPing, DataPulse memakai status netral `Concept`; FlowState tidak lagi `featured`.
+- [x] Badge `Featured` fallback dihapus dari card/detail; highlight memakai kelompok `Featured projects`.
+- [x] Projects dikelompokkan: WireLens + PromptForge sebagai featured, FlowState/GhostPing/DataPulse sebagai other builds, coursework dalam daftar ringkas.
+- [x] Field opsional `Experiment.notes?: string[]` ditambahkan; belum ada nilai notes.
+- [x] Tombol Explore dan entri sitemap eksperimen hanya muncul bila `notes` tersedia; saat ini keduanya kosong.
+- [x] Halaman detail eksperimen tanpa notes tetap tersedia di URL lama, tetapi tidak ditautkan/sitemap.
+- [x] OG image dibuat via `next/og` di `src/app/opengraph-image.tsx` (Bit + nama).
+- [x] README diganti dengan dokumentasi project, setup, struktur folder, dan catatan konten.
+
+### Verifikasi Tahap 4
+
+- `npm run lint`: lolos, exit 0.
+- `npx tsc --noEmit`: lolos, exit 0.
+- `npm run build`: lolos, exit 0; 24 halaman termasuk `/opengraph-image`.
+- Playwright Edge:
+  - `FEATURED_HEADING=1`, `OTHER_HEADING=1`, `COURSEWORK_HEADING=1`.
+  - `CONCEPT_BADGES=3`, `FEATURED_BADGES=0`.
+  - `EXPERIMENT_LINKS=0`, `SITEMAP_HAS_EXPERIMENTS=false`.
+  - `OG_STATUS=200`, `OG_TYPE=image/png`, `OG_BYTES=41245`.
+  - `MOBILE_OVERFLOW=0`, `ERRORS=[]`.
+
 ## Catatan keputusan
 
 - Bit menggunakan komponen klien terpisah (`src/components/bit/`) dan dimuat lazily; tidak menambah dependency.
@@ -95,12 +119,14 @@ Rencana disetujui pemilik sebelum coding.
 - Contact diperbaiki dengan `min-w-0` pada grid/flex agar link panjang tidak melebar di mobile.
 - Teks dialog Bit hanya memakai data dari `portfolio.ts`; tidak ada klaim baru.
 - Tidak ada dependency baru. Font Google diakses melalui `next/font/google`; build berhasil.
-- Teks subtitle Experiments dan Contact sudah dialihkan ke Inggris. Konten faktual dari `portfolio.ts` tidak diubah (masuk Tahap 4).
-- Tahap 1 hanya memperbaiki bug yang diminta; teks Indonesia di konten dan mismatch klaim PromptForge belum diubah (masuk Tahap 4).
+- Tahap 4: konten proyek dan nama display diterjemahkan ke Inggris. Status FlowState/GhostPing/DataPulse masih sementara `Concept` menunggu konfirmasi pemilik.
+- PromptForge: portfolio menyebut OpenAI/Anthropic/Gemini tetapi timeline menyebut model lokal. Repo PromptForge lokal mendokumentasikan adapter OpenAI/Anthropic/Gemini + OpenAI-compatible gateway, tanpa mention Ollama eksplisit; perlu konfirmasi apakah model lokal berjalan lewat gateway atau klaim perlu disesuaikan.
+- Halaman detail eksperimen tanpa notes tetap tersedia di URL lama untuk mempertahankan URL; Explore/sitemap baru aktif ketika notes diisi.
 - `CustomCursor` tidak memakai state React per gerakan; posisi, hover, dan opacity memakai motion value. Native cursor dimatikan lewat class `custom-cursor-active` hanya setelah elemen kursor ter-render dan opacity > 0.
 
 ## Belum / perlu dari pemilik
 
 - Screenshot proyek, CV, foto (opsional).
-- Status asli FlowState, GhostPing, DataPulse.
-- Catatan eksperimen.
+- Konfirmasi status asli FlowState, GhostPing, DataPulse (saat ini `Concept` sementara).
+- Catatan eksperimen (`notes`) untuk mengaktifkan tombol Explore dan entri sitemap.
+- Konfirmasi klaim/model PromptForge (technologies vs timeline model lokal).

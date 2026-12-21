@@ -85,6 +85,17 @@ async function ExperimentDetails({ params }: Props) {
           </li>
         ))}
       </ul>
+
+      {experiment.notes && experiment.notes.length > 0 && (
+        <section className="mt-10 border-t border-paper/10 pt-6">
+          <h2 className="font-serif text-2xl text-paper">Notes</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
+            {experiment.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }
