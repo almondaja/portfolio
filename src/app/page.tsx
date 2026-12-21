@@ -8,7 +8,7 @@ import { CircuitRail } from "@/components/ui/CircuitRail";
 
 export default function Home() {
   return (
-    <main className="relative flex flex-col lg:pl-12">
+    <main id="main-content" tabIndex={-1} className="relative flex flex-col outline-none lg:pl-12">
       <CircuitRail />
       <Hero />
       <About />

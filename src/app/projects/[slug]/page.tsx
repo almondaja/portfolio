@@ -46,7 +46,7 @@ function DetailSkeleton() {
 
 export default function ProjectPage({ params }: Props) {
   return (
-    <main className="min-h-screen pb-20 pt-28 md:pt-32">
+    <main id="main-content" tabIndex={-1} className="min-h-screen outline-none pb-20 pt-28 md:pt-32">
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/#projects"
@@ -118,7 +118,7 @@ async function ProjectDetails({ params }: Props) {
         )}
 
         {solutions.length > 0 && (
-          <Section title="Solution">
+          <Section title={status === "Concept" ? "Planned approach" : "Solution"}>
             <ul className="list-disc space-y-2 pl-5">
               {solutions.map((item) => (
                 <li key={item}>{item}</li>
@@ -128,7 +128,7 @@ async function ProjectDetails({ params }: Props) {
         )}
 
         {timeline.length > 0 && (
-          <Section title={sectionTitle}>
+          <Section title={status === "Concept" ? "Roadmap" : sectionTitle}>
             <ol className="space-y-5 border-l border-paper/15 pl-6">
               {timeline.map((step, i) => (
                 <li key={i} className="relative">

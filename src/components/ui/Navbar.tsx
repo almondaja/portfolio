@@ -60,7 +60,7 @@ export function Navbar() {
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
         >
-          {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {isOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
       <AnimatePresence>

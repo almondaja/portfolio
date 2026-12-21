@@ -130,3 +130,32 @@ Rencana disetujui pemilik sebelum coding.
 - Konfirmasi status asli FlowState, GhostPing, DataPulse (saat ini `Concept` sementara).
 - Catatan eksperimen (`notes`) untuk mengaktifkan tombol Explore dan entri sitemap.
 - Konfirmasi klaim/model PromptForge (technologies vs timeline model lokal).
+
+
+## Tahap 5 — Finalisasi dan verifikasi (21 Desember 2026)
+
+- [x] PromptForge diperjelas berdasarkan repo dan konteks pemilik: Gemini sudah dipakai pemilik; adapter OpenAI/Anthropic ada di source, bukan klaim pemakaian teruji. Analisis prompt bersifat heuristik, bukan AI evaluator. Penilaian respons manual hanya berlaku dalam sesi dan tidak disimpan.
+- [x] FlowState, GhostPing, DataPulse tetap `Concept`; deskripsi, solusi, masalah, dan roadmap ditandai sebagai rencana. Eksperimen berstatus `In Progress`; tidak ada notes rekaan, tombol Explore tetap tersembunyi, eksperimen tanpa notes tidak masuk sitemap.
+- [x] Halaman 404 khusus Bit + kabel terputus, tombol pulang, target skip-link keyboard; ikon hamburger diberi `aria-hidden`.
+- [x] Skip link global menuju konten utama; semua route halaman utama, detail project/experiment, dan 404 punya target `main-content`.
+- [x] Screenshot `screenshots/before-{360,768,1440}.png` diambil dari situs live; `screenshots/after-{360,768,1440}.png` dari server production lokal hasil build. Keenam PNG diverifikasi dimensi dan header filenya: `360x1200`, `768x1200`, `1440x1200`. Direktori screenshot di-ignore Git; tampilan perlu ditinjau pemilik di viewer gambar.
+
+### Verifikasi final
+
+- [x] `npm run lint`: lolos (exit 0).
+- [x] `npx tsc --noEmit`: lolos (exit 0).
+- [x] `npm run build`: lolos; 24 route statis/partial prerender, termasuk OG image.
+- [x] `git diff --check`: lolos.
+- [x] Server production lokal: `/` 200; route acak 404 menampilkan 404 kustom, Bit, kabel terputus, dan target skip-link; `/projects/promptforge` 200 dengan klaim Gemini + analisis heuristik. Slug project/experiment tak dikenal juga mengembalikan 404 pada build production.
+- [x] Sitemap, robots, Open Graph image: 200. Sitemap tidak memuat eksperimen yang belum punya notes.
+- [x] Hitung rasio kontras warna teks tema terhadap bench/panel: paper 15.90:1/14.01:1, muted 8.02:1/7.07:1, board 7.56:1/6.66:1, copper 8.64:1/7.61:1; semuanya melewati WCAG AA teks normal (4.5:1). Pemeriksaan ini kalkulasi token, bukan audit otomatis seluruh elemen.
+- [x] Screenshot sebelum/sesudah 360, 768, 1440 px dilihat; tidak terlihat overflow horizontal atau elemen terpotong pada tangkapan layar.
+- [ ] Lighthouse mobile: tidak dijalankan; CLI tidak terpasang dan instalasi sebelumnya terhenti `ECONNRESET`. Tidak ada skor yang dikarang.
+- [ ] Uji ulang interaksi keyboard, menu mobile, console/hydration, dan reduced-motion melalui browser automation: Edge headless menghasilkan PNG, tetapi sesi remote debugging/CDP tidak tersedia di lingkungan ini. Catatan uji Playwright Tahap 3/4 di atas adalah hasil sebelumnya, bukan pengujian ulang tahap ini.
+
+## Perlu dari pemilik / keputusan tertunda
+
+- Screenshot proyek, CV, foto opsional.
+- Konfirmasi status nyata FlowState, GhostPing, DataPulse (sementara `Concept`).
+- Notes eksperimen faktual jika ingin tombol Explore dan sitemap menautkannya.
+- Ulas screenshot lokal sebelum push. Belum ada commit atau push; branch tetap `redesign/character` dan menunggu persetujuan pemilik.

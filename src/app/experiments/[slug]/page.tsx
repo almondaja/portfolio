@@ -37,7 +37,7 @@ function DetailSkeleton() {
 
 export default function ExperimentPage({ params }: Props) {
   return (
-    <main className="min-h-screen pb-20 pt-28 md:pt-32">
+    <main id="main-content" tabIndex={-1} className="min-h-screen outline-none pb-20 pt-28 md:pt-32">
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/#experiments"

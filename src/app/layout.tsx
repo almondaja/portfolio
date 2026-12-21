@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { BitProvider } from "@/components/bit/BitProvider";
@@ -38,6 +39,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${newsreader.variable} ${plexMono.variable} min-h-screen bg-bench font-serif text-paper antialiased`}>
+        <Link
+          href="#main-content"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-md bg-copper px-4 py-3 font-mono text-sm text-bench transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </Link>
         <BitProvider>
           <Navbar />
           <CustomCursor />
