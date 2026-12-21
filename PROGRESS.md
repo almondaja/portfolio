@@ -20,12 +20,15 @@ Baseline: 21 Desember 2026, commit `d5a9bcc`
 - [x] `CustomCursor.tsx`: posisi/hover/visibility memakai motion value; kursor asli hanya disembunyikan setelah kursor pengganti ter-render.
 - [x] `Hero.tsx` dan `About.tsx`: teks dari `personalInfo`.
 - [x] Judul halaman detail memakai akhiran `| Audrey Raymond`.
+- [x] `projects/[slug]` dan `experiments/[slug]`: pembacaan `params` dipindah ke child di dalam `<Suspense>` untuk menghilangkan error dev `instant-shell-url-data`.
 
 ### Verifikasi Tahap 1
 
 - `npm run lint`: lolos, exit 0.
 - `npx tsc --noEmit`: lolos, exit 0.
 - `npm run build`: lolos, exit 0; 23 halaman.
+- `next dev`: stderr bersih setelah request `/`, detail project, detail experiment, dan 404 root.
+- Catatan: dengan Cache Components, slug detail yang tidak dikenal merespons streaming `200` + UI not-found (status 404 hanya untuk route yang tidak cocok); root 404 tetap `404`.
 - Screenshot dan Lighthouse: belum dijalankan (masuk verifikasi akhir).
 
 ## Catatan keputusan
