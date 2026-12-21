@@ -32,7 +32,6 @@ npm run build
 - `src/app/` — routes, layout, metadata, sitemap, and generated Open Graph image
 - `src/components/sections/` — page sections
 - `src/components/ui/` — navbar, custom cursor, diagrams, and status LEDs
-- `src/components/bit/` — original animated Bit character
 - `src/data/portfolio.ts` — single source for personal info, skills, projects, and experiments
 - `src/app/projects/[slug]/` and `src/app/experiments/[slug]/` — detail pages
 
@@ -40,5 +39,4 @@ npm run build
 
 - Project and experiment content lives in `src/data/portfolio.ts`.
 - Experiment detail links and sitemap entries are shown only when an experiment has `notes`.
-- Bit visibility preference is stored in `localStorage` under `audrey.bit.enabled`.
 - Project screenshots and CV are not included yet; add them when available.
