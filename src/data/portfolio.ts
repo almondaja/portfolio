@@ -61,6 +61,7 @@ export type Project = {
   slug: string;
   name: string;
   description: string;
+  descriptionId?: string;
   technologies: string[];
   github: string | null;
   demo: string | null;
@@ -76,6 +77,7 @@ export const projects: Project[] = [
   {
     id: 1,
     slug: "wirelens",
+    descriptionId: "Toolkit berbasis browser untuk menganalisis data serial/HEX: parser HEX, inspector byte, deteksi pola, visualizer stream, pembanding capture, decoder, dan kalkulator checksum.",
     name: "WireLens",
     description:
       "A browser-only toolkit for analyzing serial/HEX data: HEX parser, byte inspector, pattern detection, stream visualizer, capture comparison, decoder, and checksum calculator.",
@@ -103,6 +105,7 @@ export const projects: Project[] = [
   {
     id: 2,
     slug: "promptforge",
+    descriptionId: "Digunakan dengan Google Gemini. Codebase juga memiliki adapter OpenAI dan Anthropic, streaming generation, perbandingan model berdampingan, analisis prompt heuristik, dan riwayat eksperimen tersimpan.",
     name: "PromptForge",
     description:
       "Used successfully with Google Gemini. The codebase also includes OpenAI and Anthropic adapters, streaming generation, side-by-side model comparisons, heuristic prompt analysis, and saved experiment history.",
@@ -128,6 +131,7 @@ export const projects: Project[] = [
   {
     id: 3,
     slug: "flowstate",
+    descriptionId: "Visualizer eksekusi JavaScript interaktif yang mengubah kode yang didukung menjadi papan sirkuit, dengan playback per langkah, state scoped, narasi Bit, osiloskop numerik, mode Predict, dan tautan kode yang dapat dibagikan.",
     name: "FlowState",
     description:
       "An interactive JavaScript execution visualizer that turns supported code into a circuit board, with step playback, scoped state, Bit narration, a numeric oscilloscope, Predict mode, and shareable code links.",
@@ -156,6 +160,7 @@ export const projects: Project[] = [
   {
     id: 4,
     slug: "ghostping",
+    descriptionId: "Laboratorium deteksi gangguan jaringan berbasis browser: inject latency, packet loss, downtime, flapping, dan memory leak ke topologi simulasi, atur aturan alert, dan tangkap ghost tanpa memonitor server nyata.",
     name: "GhostPing",
     description:
       "A browser-only network fault detection lab: inject latency, packet loss, downtime, flapping, and memory leaks into a simulated topology, tune alert rules, and catch the ghost without monitoring real servers.",
@@ -182,6 +187,7 @@ export const projects: Project[] = [
   {
     id: 5,
     slug: "datapulse",
+    descriptionId: "Rencana: membuat prototipe dashboard data real-time dengan event simulasi dan eksplorasi anomali.",
     name: "DataPulse",
     description: "Planned: prototype a real-time data dashboard with simulated events and anomaly exploration.",
     technologies: ["React", "WebSocket", "PostgreSQL", "Chart.js", "Docker"],
@@ -207,6 +213,7 @@ export const projects: Project[] = [
   {
     id: 9,
     slug: "smartcharge",
+    descriptionId: "Web app untuk memonitor dan mensimulasikan pengisian baterai dengan status dan riwayat.",
     name: "SmartCharge",
     description: "Web app for monitoring and simulating battery charging with status and history.",
     technologies: ["JavaScript", "Node.js", "React"],
@@ -225,6 +232,7 @@ export const projects: Project[] = [
   {
     id: 10,
     slug: "ecommerce-microservices",
+    descriptionId: "Microservices e-commerce: API gateway, layanan order/product/payment/user, frontend, docker-compose, dan deployment.",
     name: "E-commerce Microservices",
     description: "E-commerce microservices: API gateway, order/product/payment/user services, frontend, docker-compose, and deployment.",
     technologies: ["JavaScript", "Node.js", "Docker", "REST"],
@@ -244,6 +252,7 @@ export const projects: Project[] = [
   {
     id: 11,
     slug: "toko-microservices-rabbitmq",
+    descriptionId: "Microservices store (gateway, order/product/service) dengan RabbitMQ untuk antrean pesan plus smoke tests.",
     name: "Store Microservices + RabbitMQ",
     description: "Store microservices (gateway, order/product/service) with RabbitMQ for message queuing plus smoke tests.",
     technologies: ["JavaScript", "Node.js", "RabbitMQ", "Docker"],
@@ -263,6 +272,7 @@ export const projects: Project[] = [
   {
     id: 12,
     slug: "grpclab6",
+    descriptionId: "Lab gRPC: definisi proto, server, dan client menggunakan product.proto.",
     name: "gRPC Lab 6",
     description: "gRPC lab: proto definitions, server, and client using product.proto.",
     technologies: ["JavaScript", "Node.js", "gRPC", "Protocol Buffers"],
@@ -282,6 +292,7 @@ export const projects: Project[] = [
   {
     id: 13,
     slug: "tugas-graphql",
+    descriptionId: "Tugas GraphQL: schema, resolvers, dan frontend (graphql-vercel) untuk query data.",
     name: "GraphQL Assignment",
     description: "GraphQL assignment: schema, resolvers, and frontend (graphql-vercel) for data queries.",
     technologies: ["JavaScript", "GraphQL", "Node.js"],
@@ -301,6 +312,7 @@ export const projects: Project[] = [
   {
     id: 14,
     slug: "toko-microservices-api-gateway",
+    descriptionId: "Microservices store dengan API gateway (gateway/order/product/service) plus smoke tests.",
     name: "Store Microservices + API Gateway",
     description: "Store microservices with an API gateway (gateway/order/product/service) plus smoke tests.",
     technologies: ["JavaScript", "Node.js", "REST"],
@@ -323,6 +335,7 @@ export type Experiment = {
   id: number;
   name: string;
   description: string;
+  descriptionId?: string;
   technologies: string[];
   status: string;
   slug: string;
@@ -337,6 +350,7 @@ export const experiments: Experiment[] = [
     technologies: ["Three.js", "TensorFlow.js", "WebGL"],
     status: "In Progress",
     slug: "nn-visualizer",
+    descriptionId: "Rencana: menjelajahi visualisasi neural network 3D interaktif; menyelidiki cara menggambarkan training dan perubahan weights.",
   },
   {
     id: 2,
@@ -345,6 +359,7 @@ export const experiments: Experiment[] = [
     technologies: ["Canvas API", "Perlin Noise", "TypeScript"],
     status: "In Progress",
     slug: "generative-art",
+    descriptionId: "Rencana: bereksperimen dengan seni generatif menggunakan noise prosedural dan partikel, dengan opsi export potensial.",
   },
   {
     id: 3,
@@ -353,6 +368,7 @@ export const experiments: Experiment[] = [
     technologies: ["Next.js", "LLM API"],
     status: "In Progress",
     slug: "prompt-playground",
+    descriptionId: "Rencana: menjelajahi pengujian prompt dan perbandingan respons berdampingan dengan parameter generasi yang dapat diatur.",
   },
   {
     id: 4,
@@ -361,5 +377,6 @@ export const experiments: Experiment[] = [
     technologies: ["React", "Canvas", "Graph Theory"],
     status: "In Progress",
     slug: "mesh-simulator",
+    descriptionId: "Rencana: menyelidiki simulasi ESP-MESH dengan topologi yang dapat dikonfigurasi dan kondisi jaringan yang divisualisasikan.",
   },
 ];
