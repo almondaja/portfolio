@@ -18,10 +18,12 @@ export function About() {
             <div className="about-profile-glow" aria-hidden="true" />
             <div className="about-profile-art">
               <Image
-                src="/images/about-portrait.png"
+                src="/images/about-portrait-hd.png"
                 alt="Illustrated portrait of a smiling developer wearing glasses"
-                width={156}
-                height={150}
+                width={468}
+                height={450}
+                sizes="190px"
+                quality={90}
                 className="about-profile-image"
               />
             </div>

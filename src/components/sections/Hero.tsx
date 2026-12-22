@@ -64,11 +64,12 @@ export function Hero() {
           <div aria-hidden="true" className="hero-halo absolute inset-[8%] rounded-full" />
           <div className="hero-character-wrap relative z-10 mx-auto aspect-square w-[88%]">
             <Image
-              src="/images/hero-character.png"
+              src="/images/hero-character-hd.png"
               alt="Illustration of a developer with glasses working on a laptop beside a small robot"
-              width={200}
-              height={175}
-              unoptimized
+              width={800}
+              height={700}
+              sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 88vw"
+              quality={90}
               preload
               className="hero-character-image"
             />
