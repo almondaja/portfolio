@@ -1,43 +1,55 @@
-import { Braces, Code2, Cpu, Database, GitBranch, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { skills } from "@/data/portfolio";
 
-const categories = [
-  { key: "programming", label: "Programming", icon: Code2 },
-  { key: "development", label: "Development", icon: Braces },
-  { key: "database", label: "Database", icon: Database },
-  { key: "tools", label: "Tools", icon: GitBranch },
-  { key: "specializations", label: "Specializations", icon: Cpu },
-] as const;
+const featuredSkills = [
+  { name: "React", mark: "R", color: "mint" },
+  { name: "Next.js", mark: "N", color: "ink" },
+  { name: "TypeScript", mark: "TS", color: "blue" },
+  { name: "Python", mark: "Py", color: "gold" },
+  { name: "Tailwind CSS", mark: "Tw", color: "sky" },
+  { name: "PostgreSQL", mark: "PG", color: "navy" },
+  { name: "Git", mark: "G", color: "coral" },
+  { name: "Docker", mark: "D", color: "blue" },
+  { name: "SQL", mark: "SQL", color: "violet" },
+];
+
+const skillGroups = Object.entries(skills);
+const allSkillCount = skillGroups.reduce((total, [, items]) => total + items.length, 0);
 
 export function Skills() {
   return (
-    <section id="skills" className="section-trace py-16 md:py-24">
+    <section id="skills" className="skills-section section-trace py-10 md:py-14">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="skills-heading flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="section-eyebrow"><Sparkles size={14} /> Skills</p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-.05em] text-[#292542] md:text-4xl">Technologies I work with</h2>
-            <p className="mt-3 text-base text-[#77738F]">A growing toolkit for turning ideas into real things.</p>
+            <h2 className="mt-2 text-2xl font-black tracking-[-.05em] text-[#292542] md:text-3xl">Technologies I work with</h2>
           </div>
+          <p className="text-xs font-semibold text-[#8A849F]">A growing toolkit, one project at a time.</p>
         </div>
 
-        <div className="mt-8 space-y-4">
-          {categories.map(({ key, label, icon: Icon }, index) => (
-            <div key={key} className="skill-row">
-              <div className="flex min-w-[150px] items-center gap-2 text-sm font-extrabold text-[#615B7B]">
-                <span className={`skill-category-icon skill-category-${index}`}><Icon size={16} aria-hidden="true" /></span>
-                {label}
-              </div>
-              <ul className="flex flex-wrap gap-2">
-                {skills[key].map((skill) => (
-                  <li key={skill.name} className={`skill-chip skill-chip-${index}`}>
-                    <span aria-hidden="true" className="skill-chip-dot" />
-                    {skill.name}
-                  </li>
-                ))}
-              </ul>
+        <div className="skill-showcase mt-5">
+          {featuredSkills.map((skill) => (
+            <div className="skill-tile" key={skill.name}>
+              <span className={`skill-mark skill-mark-${skill.color}`} aria-hidden="true">{skill.mark}</span>
+              <b>{skill.name}</b>
             </div>
           ))}
+          <details className="skill-more">
+            <summary>
+              <span className="skill-mark skill-mark-more" aria-hidden="true">···</span>
+              <b>More</b>
+            </summary>
+            <div className="skill-more-content">
+              <p>{allSkillCount} skills and tools across programming, development, databases, and IoT.</p>
+              {skillGroups.map(([category, items]) => (
+                <div className="skill-more-group" key={category}>
+                  <b>{category}</b>
+                  <span>{items.map((item) => item.name).join(" · ")}</span>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
     </section>

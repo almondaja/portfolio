@@ -5,144 +5,136 @@ type ChibiProps = {
   className?: string;
 };
 
-/**
- * Original chibi developer character: black hair, round glasses, dark hoodie,
- * laptop. Pure SVG, no external assets. Expression follows `mood`; the pupils
- * read `--look-x` / `--look-y` so a client wrapper can move them without
- * re-rendering.
- */
 export function Chibi({ mood = "idle", className = "" }: ChibiProps) {
   const blinkable = mood === "idle";
 
   return (
     <svg
-      viewBox="0 0 240 260"
+      viewBox="0 0 360 420"
       className={className}
       aria-hidden="true"
       data-chibi
       data-mood={mood}
     >
-      <ellipse cx="120" cy="247" rx="58" ry="7" fill="rgb(23 21 45 / 0.08)" />
+      <defs>
+        <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#30274D" />
+          <stop offset=".46" stopColor="#171429" />
+          <stop offset="1" stopColor="#080B1B" />
+        </linearGradient>
+        <linearGradient id="hair-shine" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#9385CE" stopOpacity=".82" />
+          <stop offset="1" stopColor="#514878" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="skin" x1="0" x2=".8" y1="0" y2="1">
+          <stop stopColor="#FFF1E8" />
+          <stop offset="1" stopColor="#F4C9B6" />
+        </linearGradient>
+        <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#393452" />
+          <stop offset=".55" stopColor="#201F3B" />
+          <stop offset="1" stopColor="#12162D" />
+        </linearGradient>
+        <linearGradient id="screen" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#263B72" />
+          <stop offset=".52" stopColor="#101A3A" />
+          <stop offset="1" stopColor="#251A55" />
+        </linearGradient>
+        <radialGradient id="eye" cx=".35" cy=".28" r=".75">
+          <stop stopColor="#B6C7FF" />
+          <stop offset=".48" stopColor="#6456A9" />
+          <stop offset="1" stopColor="#25213F" />
+        </radialGradient>
+        <filter id="soft-shadow" x="-.3" y="-.3" width="1.6" height="1.7">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
+
+      <ellipse cx="180" cy="400" rx="122" ry="12" fill="#53477F" opacity=".17" filter="url(#soft-shadow)" />
+
+      {/* Hoodie and shoulders */}
+      <path d="M75 366 83 309Q89 264 130 247L161 237H205L236 247Q274 262 282 309L290 369Q247 391 180 391T75 366Z" fill="url(#hoodie)" />
+      <path d="M119 273Q145 249 180 249T241 273L224 298Q180 326 136 298Z" fill="#51456E" />
+      <path d="M136 284Q180 309 224 284L207 333H153Z" fill="#E8E2FF" />
+      <path d="M180 316V375" fill="none" stroke="#79709F" strokeOpacity=".36" strokeWidth="3" />
+      <path d="m143 333 7 28m67-28-7 28" fill="none" stroke="#8278AA" strokeOpacity=".32" strokeWidth="3" strokeLinecap="round" />
+      <path d="M164 318q16 13 32 0" fill="none" stroke="#A8A0D4" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="180" cy="337" r="5" fill="#AFC9FF" />
+
+      {/* Hair behind the face */}
+      <path d="M91 180Q70 147 82 119L63 97l31 2Q77 73 97 58l27 10-2-34 34 31q17-34 35-29l22 33q27-29 48-10l-5 29 32-11-18 37q21 22 2 52l-17 19-16-19H106Z" fill="url(#hair)" />
+      <path d="M95 115q-22 18-21 52l21 32 13-27m151-53q24 22 10 54l-20 23-10-28" fill="none" stroke="#0C1024" strokeWidth="19" strokeLinecap="round" />
+      <path d="M104 79q12-23 32-22m31 8q9-19 22-24m32 32q17-19 31-12" fill="none" stroke="url(#hair-shine)" strokeWidth="5" strokeLinecap="round" />
+
+      {/* Face */}
+      <path d="M106 137Q114 91 162 85q55-7 82 36 17 26 6 80-9 49-36 66-15 12-36 12t-38-12q-28-22-35-66-5-34 1-64Z" fill="url(#skin)" />
+      <path d="M102 156q-14-14-18 4-4 23 19 29m157-33q14-14 18 4 4 23-19 29" fill="url(#skin)" />
+      <ellipse cx="124" cy="207" rx="15" ry="7" fill="#F28FA7" opacity=".28" />
+      <ellipse cx="236" cy="207" rx="15" ry="7" fill="#F28FA7" opacity=".28" />
+
+      {/* Eyes, glasses, and expression */}
+      <path d="M126 160q18-13 36 0m35 0q18-13 36 0" fill="none" stroke="#25213B" strokeWidth="5" strokeLinecap="round" />
+      <g className={blinkable ? "chibi-eye" : undefined}>
+        <ellipse cx="145" cy="184" rx="13" ry="16" fill="#FFF" />
+        <ellipse cx="215" cy="184" rx="13" ry="16" fill="#FFF" />
+        <g style={{ transform: "translate(var(--look-x, 0px), var(--look-y, 0px))" }}>
+          <ellipse cx="146" cy="186" rx="8.5" ry="11" fill="url(#eye)" />
+          <ellipse cx="216" cy="186" rx="8.5" ry="11" fill="url(#eye)" />
+          <circle cx="149" cy="181" r="3.5" fill="#FFF" />
+          <circle cx="219" cy="181" r="3.5" fill="#FFF" />
+          <circle cx="142" cy="190" r="1.5" fill="#FFF" opacity=".75" />
+          <circle cx="212" cy="190" r="1.5" fill="#FFF" opacity=".75" />
+        </g>
+      </g>
+      <g fill="rgb(255 255 255 / .18)" stroke="#26233D" strokeWidth="4">
+        <rect x="117" y="164" width="54" height="42" rx="17" />
+        <rect x="189" y="164" width="54" height="42" rx="17" />
+      </g>
+      <path d="M171 180h18M117 174l-15-6m141 6 15-6" fill="none" stroke="#26233D" strokeWidth="4" strokeLinecap="round" />
+      <path d="M179 192q-6 10 1 11" fill="none" stroke="#C8897D" strokeWidth="2.5" strokeLinecap="round" />
+      {mood === "happy" ? (
+        <path d="M165 218q15 17 30 0" fill="none" stroke="#A9576A" strokeWidth="4" strokeLinecap="round" />
+      ) : mood === "speaking" ? (
+        <ellipse cx="180" cy="219" rx="7" ry="8" fill="#A9576A" />
+      ) : mood === "thinking" ? (
+        <circle cx="180" cy="218" r="4" fill="none" stroke="#A9576A" strokeWidth="3" />
+      ) : (
+        <path d="M169 217q11 10 22 0" fill="none" stroke="#A9576A" strokeWidth="3" strokeLinecap="round" />
+      )}
+
+      {/* Layered fringe */}
+      <path d="M99 157Q91 123 111 92l-4-25 28 17q8-30 27-44l4 38q21-29 41-29l-7 36q20-18 43-16l-12 26q18-7 32 3-7 24-29 35-18 9-35 7l12-24q-25 20-52 18l13-27q-27 21-55 18Z" fill="url(#hair)" />
+      <path d="M115 105q11-20 19-27m22 13q10-21 19-30m24 37q12-14 23-18m-95 61q20-5 35-23m18 18q24-2 38-20" fill="none" stroke="url(#hair-shine)" strokeWidth="4" strokeLinecap="round" opacity=".85" />
+      <path d="M94 163q-3 42 17 72l-10 23q-28-23-31-59-3-21 7-44Zm169-2q3 42-17 72l10 23q28-23 31-59 3-21-7-44Z" fill="url(#hair)" />
+
+      {/* Sleeves reaching the laptop */}
+      <path d="M103 291q-27 10-28 41l19 33 37-17-12-47Zm154 0q27 10 28 41l-19 33-37-17 12-47Z" fill="#2B2948" />
+      <path d="m92 353 26-11m150 11-26-11" stroke="#77709C" strokeOpacity=".5" strokeWidth="4" strokeLinecap="round" />
 
       {/* Laptop */}
-      <g>
-        <rect x="52" y="206" width="136" height="12" rx="6" fill="#2A2550" />
-        <rect x="76" y="146" width="88" height="62" rx="7" fill="#1B1D3B" stroke="var(--color-violet)" strokeWidth="2.5" />
-        <rect x="84" y="154" width="72" height="46" rx="4" fill="#141330" />
-        <g fill="var(--color-violet)" opacity="0.85">
-          <rect x="90" y="160" width="26" height="3" rx="1.5" />
-          <rect x="90" y="168" width="40" height="3" rx="1.5" opacity="0.6" />
-          <rect x="96" y="176" width="30" height="3" rx="1.5" opacity="0.45" />
-        </g>
-        <g fill="var(--color-sky)" opacity="0.9">
-          <rect x="90" y="186" width="18" height="3" rx="1.5" />
-          <rect x="112" y="186" width="24" height="3" rx="1.5" opacity="0.5" />
-        </g>
-        <circle cx="138" cy="186" r="10" fill="var(--color-violet)" />
-        <text x="138" y="190.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-grotesk)">
-          R
-        </text>
-      </g>
+      <path d="M89 273q0-9 10-9h162q10 0 10 9v112H89Z" fill="#202544" stroke="#9382E8" strokeWidth="4" />
+      <rect x="101" y="278" width="158" height="91" rx="8" fill="url(#screen)" />
+      <path d="M115 295h44m-44 13h68m-68 13h35m-35 13h53" fill="none" stroke="#8A85DF" strokeWidth="4" strokeLinecap="round" opacity=".74" />
+      <path d="M187 295h40m-20 13h20m-43 13h43" fill="none" stroke="#73BCEB" strokeWidth="4" strokeLinecap="round" opacity=".62" />
+      <path d="M163 368h14" stroke="#B8AAFF" strokeWidth="3" strokeLinecap="round" />
+      <path d="M60 385h240l31 17q-151 25-302 0Z" fill="#D9D4F5" stroke="#FFF" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M126 396h108" stroke="#A69BD4" strokeWidth="3" strokeLinecap="round" opacity=".7" />
 
-      {/* Body / hoodie */}
-      <g>
-        <path d="M74 208 V166 Q74 140 98 134 H142 Q166 140 166 166 V208 Z" fill="#2A2550" />
-        <path d="M96 140 Q120 158 144 140 L152 152 Q120 174 88 152 Z" fill="#1F1B40" />
-        <path d="M120 162 V206" stroke="#3C3670" strokeWidth="2" />
-        <path d="M104 166 L100 206 M136 166 L140 206" stroke="#3C3670" strokeWidth="2" />
-        <circle cx="120" cy="170" r="3" fill="var(--color-sky)" />
-      </g>
+      {/* Hands on the keyboard */}
+      <path d="M103 361q-14 1-16 13 1 11 15 13l27 5 9-16-13-11Z" fill="url(#skin)" />
+      <path d="M257 361q14 1 16 13-1 11-15 13l-27 5-9-16 13-11Z" fill="url(#skin)" />
 
-      {/* Arms reaching to the laptop */}
-      <g fill="#2A2550">
-        <path d="M78 168 Q64 176 66 196 Q67 206 80 208 L96 208 Q88 196 88 182 Z" />
-        <path d="M162 168 Q176 176 174 196 Q173 206 160 208 L144 208 Q152 196 152 182 Z" />
-      </g>
-      <g fill="#FFE7D6">
-        <circle cx="82" cy="206" r="9" />
-        <circle cx="158" cy="206" r="9" />
-      </g>
-
-      {/* Head */}
-      <g>
-        <circle cx="120" cy="100" r="58" fill="#FFE7D6" />
-        <circle cx="62" cy="106" r="10" fill="#FFE7D6" />
-        <circle cx="178" cy="106" r="10" fill="#FFE7D6" />
-
-        {/* Hair */}
-        <path
-          d="M62 100 Q58 34 120 32 Q182 34 178 100 L178 88 Q164 70 152 66 Q136 56 120 58 Q96 58 86 68 Q72 76 62 92 Z"
-          fill="#17142A"
-        />
-        <path d="M86 68 Q78 52 84 40 Q94 52 96 60 Z" fill="#17142A" />
-        <path d="M120 58 Q118 42 128 32 Q134 44 132 56 Z" fill="#17142A" />
-        <path d="M150 62 Q160 48 170 46 Q168 58 158 68 Z" fill="#17142A" />
-        <path d="M62 92 Q66 72 78 64 L84 74 Q70 80 66 96 Z" fill="#17142A" />
-        <path d="M178 92 Q174 72 162 64 L156 74 Q170 80 174 96 Z" fill="#17142A" />
-
-        {/* Blush */}
-        <ellipse cx="82" cy="128" rx="10" ry="5" fill="#FFB4C8" opacity="0.55" />
-        <ellipse cx="158" cy="128" rx="10" ry="5" fill="#FFB4C8" opacity="0.55" />
-
-        {/* Glasses */}
-        <g fill="none" stroke="#17152D" strokeWidth="3">
-          <rect x="80" y="92" width="34" height="27" rx="10" fill="rgb(255 255 255 / 0.18)" />
-          <rect x="126" y="92" width="34" height="27" rx="10" fill="rgb(255 255 255 / 0.18)" />
-          <path d="M114 104 H126" />
-          <path d="M80 100 L66 96" />
-          <path d="M160 100 L174 96" />
-        </g>
-
-        {/* Eyes */}
-        <g className={blinkable ? "chibi-eye" : undefined}>
-          <circle cx="97" cy="106" r="7" fill="#FFFFFF" />
-          <circle cx="143" cy="106" r="7" fill="#FFFFFF" />
-          <g style={{ transform: "translate(var(--look-x, 0px), var(--look-y, 0px))" }}>
-            <circle cx="97" cy="106" r="3.4" fill="#17142A" />
-            <circle cx="143" cy="106" r="3.4" fill="#17142A" />
-            <circle cx="98.4" cy="104.6" r="1.1" fill="#FFFFFF" />
-            <circle cx="144.4" cy="104.6" r="1.1" fill="#FFFFFF" />
-          </g>
-        </g>
-
-        {/* Eyebrows */}
-        {mood === "confused" ? (
-          <g stroke="#17142A" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M86 84 L104 88" />
-            <path d="M136 88 L154 84" />
-          </g>
-        ) : mood === "thinking" ? (
-          <g stroke="#17142A" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M86 86 Q96 82 104 86" />
-            <path d="M136 82 L154 86" />
-          </g>
-        ) : (
-          <g stroke="#17142A" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M86 85 Q96 80 104 85" />
-            <path d="M136 85 Q144 80 154 85" />
-          </g>
-        )}
-
-        {/* Mouth */}
-        {mood === "happy" && <path d="M108 126 Q120 138 132 126" fill="#FF7A9A" stroke="#17142A" strokeWidth="2" strokeLinejoin="round" />}
-        {mood === "speaking" && <ellipse cx="120" cy="130" rx="9" ry="6" fill="#FF7A9A" />}
-        {mood === "thinking" && <circle cx="120" cy="130" r="4" fill="none" stroke="#17142A" strokeWidth="2" />}
-        {mood === "confused" && <path d="M110 130 Q116 126 120 130 Q124 134 130 130" fill="none" stroke="#17142A" strokeWidth="2" strokeLinecap="round" />}
-        {mood === "idle" && <path d="M112 128 Q120 134 128 128" fill="none" stroke="#17142A" strokeWidth="2" strokeLinecap="round" />}
-      </g>
-
-      {/* Mood props */}
       {mood === "thinking" && (
-        <g fill="var(--color-violet)">
-          <circle cx="186" cy="60" r="3" opacity="0.5" />
-          <circle cx="194" cy="48" r="4.5" opacity="0.7" />
-          <circle cx="204" cy="34" r="6" />
+        <g fill="#8155F7">
+          <circle cx="283" cy="79" r="4" opacity=".5" />
+          <circle cx="295" cy="61" r="6" opacity=".7" />
+          <path d="m309 32 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" />
         </g>
       )}
       {mood === "happy" && (
-        <g fill="var(--color-sky)">
-          <path d="M196 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" />
-          <path d="M46 52 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" opacity="0.7" />
+        <g fill="#69A9FF">
+          <path d="m286 95 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" />
+          <path d="m68 83 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" opacity=".8" />
         </g>
       )}
     </svg>
