@@ -36,7 +36,7 @@ export function Experiments() {
         <div className="experiments-heading">
           <p className="section-eyebrow"><Sparkles size={14} /> Experiments</p>
           <h2 className="mt-2 text-2xl font-black tracking-[-.05em] text-[#292542] md:text-3xl">Things I&apos;m exploring</h2>
-          <p className="mt-2 text-sm text-[#77738F]">Small ideas, prototypes, and playgrounds in progress.</p>
+          <p className="mt-2 text-sm text-[#77738F]">Ideas on the roadmap; these experiments are planned, not started.</p>
         </div>
         <div className="experiment-grid mt-5">
           {experiments.map((experiment) => (

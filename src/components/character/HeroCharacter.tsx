@@ -1,18 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Chibi } from "./Chibi";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { CHARACTER_STYLES, CharacterSprite } from "./CharacterSprite";
+
+const STYLE_INTERVAL_MS = 3800;
 
 /**
- * Hero chibi: floats via CSS, pupils follow the cursor through CSS variables
- * (no React re-render per pointer move), and it reacts briefly on click.
+ * Hero mascot: cycles through all 15 HD sprites, floats via CSS, leans toward
+ * the pointer through CSS variables (no React re-render per pointer move),
+ * and pops to the next style on click.
  */
 export function HeroCharacter({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [styleIndex, setStyleIndex] = useState(0);
   const [reacting, setReacting] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion) return;
+    const timer = window.setInterval(
+      () => setStyleIndex((index) => (index + 1) % CHARACTER_STYLES.length),
+      STYLE_INTERVAL_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion) return;
     let frame = 0;
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || frame) return;
@@ -23,8 +38,9 @@ export function HeroCharacter({ className = "" }: { className?: string }) {
         const rect = element.getBoundingClientRect();
         const dx = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / rect.width));
         const dy = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / rect.height));
-        element.style.setProperty("--look-x", `${dx * 3}px`);
-        element.style.setProperty("--look-y", `${dy * 2.5}px`);
+        element.style.setProperty("--look-x", `${dx * 12}px`);
+        element.style.setProperty("--look-y", `${dy * 8}px`);
+        element.style.setProperty("--tilt", `${dx * 7}deg`);
       });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -32,19 +48,30 @@ export function HeroCharacter({ className = "" }: { className?: string }) {
       window.removeEventListener("pointermove", onMove);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <div
       ref={ref}
-      className={`relative select-none ${className}`}
+      role="img"
+      aria-label="Raymond's chibi mascot"
+      data-character-style={styleIndex + 1}
+      className={`hero-character relative cursor-pointer select-none ${className}`}
       onClick={() => {
+        setStyleIndex((index) => (index + 1) % CHARACTER_STYLES.length);
         setReacting(true);
-        window.setTimeout(() => setReacting(false), 1100);
+        window.setTimeout(() => setReacting(false), 650);
       }}
     >
-      <div className="float-slow motion-reduce:animate-none">
-        <Chibi mood={reacting ? "happy" : "idle"} className="h-full w-full drop-shadow-[0_24px_32px_rgb(129_85_247_/_0.18)]" />
+      <div className={reducedMotion ? "hero-character-float" : "hero-character-float float-slow"}>
+        <div key={styleIndex} className={`hero-character-swap ${reacting ? "is-reacting" : ""}`}>
+          <CharacterSprite
+            index={styleIndex}
+            decorative
+            preload
+            className="hero-character-sprite h-full w-full"
+          />
+        </div>
       </div>
     </div>
   );

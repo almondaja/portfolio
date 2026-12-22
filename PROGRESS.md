@@ -19,7 +19,9 @@ Environment: Node `v24.21.0`, npm `11.19.0`
 - [x] `src/app/opengraph-image.tsx`: alt menjadi "Audrey Raymond portfolio"; wajah Bit diganti monogram `AR`.
 - [x] `package.json`: hapus script `test:bit`.
 - [x] `README.md`: hapus struktur `src/components/bit/` dan catatan `localStorage` Bit.
-- [x] Dibiarkan sesuai permintaan: komponen non-Bit (`Chibi`, `HeroCharacter`, `AssistantCard`, dll.) dan teks "Bit narration"/"Bit hints" di `src/data/portfolio.ts` karena bagian dari deskripsi proyek WireLens/GhostPing.
+- [x] `src/data/portfolio.ts`: hapus field data khusus Bit (`nameId`, `roleId`, `taglineId`, `bioId`, `interestsId`, `personalityId`, `availabilityId`, `descriptionId`) dan teks "Bit narration"/"Bit hints" di deskripsi proyek.
+- [x] Hapus salinan Bit lama di `.tmp/` (`Bit.tsx`, `BitProvider.tsx`, `BitPortrait.tsx`, `BitSlot.tsx`, `bitBrain.ts`, `bitBrain.test.mjs`, `bit-types.ts`).
+- [x] Dibiarkan: komponen non-Bit (`Chibi`, `HeroCharacter`, `AssistantCard`, dll.).
 
 ## Perbaikan agar berjalan
 

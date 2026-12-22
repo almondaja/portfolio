@@ -14,17 +14,17 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Audrey Raymond — Developer Portfolio",
-  description: "A portfolio of Audrey Raymond — software projects, experiments, and things built with code.",
-  keywords: ["Audrey Raymond", "portfolio", "informatics", "software developer", "AI", "IoT", "automation"],
-  authors: [{ name: "Audrey Raymond" }],
+  title: "Raymond — Developer Portfolio",
+  description: "A portfolio of Raymond — software projects, experiments, and things built with code.",
+  keywords: ["Raymond", "portfolio", "informatics", "software developer", "AI", "IoT", "automation"],
+  authors: [{ name: "Raymond" }],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Audrey Raymond | Portfolio",
+    title: "Raymond | Portfolio",
     description: "Still learning, still building, always exploring.",
     type: "website",
     locale: "en_US",
-    siteName: "Audrey Raymond",
+    siteName: "Raymond",
     url: siteUrl,
   },
 };

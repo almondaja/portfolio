@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const experiment = experiments.find((e) => e.slug === slug);
   if (!experiment) notFound();
   return {
-    title: `${experiment.name} | Audrey Raymond`,
+    title: `${experiment.name} | Raymond`,
     description: experiment.description,
     alternates: { canonical: `/experiments/${experiment.slug}` },
   };

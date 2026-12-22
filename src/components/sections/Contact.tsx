@@ -13,8 +13,8 @@ export function Contact() {
       <footer className="portfolio-footer">
         <div className="footer-inner mx-auto max-w-7xl px-6">
           <div className="footer-main">
-            <a href="#home" className="footer-brand" aria-label="Audrey Raymond home">
-              <span className="footer-logo">AR</span>
+            <a href="#home" className="footer-brand" aria-label="Raymond home">
+              <span className="footer-logo">R</span>
               <span>
                 <b>{personalInfo.name}</b>
                 <small>Build. Explore. Innovate.</small>

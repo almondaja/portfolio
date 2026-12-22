@@ -1,20 +1,40 @@
-import { Sparkles } from "lucide-react";
+import {
+  Bot,
+  Bug,
+  Code2,
+  Cpu,
+  Database,
+  FileCode2,
+  GitBranch,
+  Layout,
+  Plug,
+  Server,
+  Sparkles,
+  Terminal,
+  Wifi,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { skills } from "@/data/portfolio";
-
-const featuredSkills = [
-  { name: "React", mark: "R", color: "mint" },
-  { name: "Next.js", mark: "N", color: "ink" },
-  { name: "TypeScript", mark: "TS", color: "blue" },
-  { name: "Python", mark: "Py", color: "gold" },
-  { name: "Tailwind CSS", mark: "Tw", color: "sky" },
-  { name: "PostgreSQL", mark: "PG", color: "navy" },
-  { name: "Git", mark: "G", color: "coral" },
-  { name: "Docker", mark: "D", color: "blue" },
-  { name: "SQL", mark: "SQL", color: "violet" },
-];
 
 const skillGroups = Object.entries(skills);
 const allSkillCount = skillGroups.reduce((total, [, items]) => total + items.length, 0);
+const skillIcons: Record<string, LucideIcon> = {
+  bot: Bot,
+  bug: Bug,
+  code: Code2,
+  cpu: Cpu,
+  database: Database,
+  "file-code": FileCode2,
+  "git-branch": GitBranch,
+  github: GitBranch,
+  layout: Layout,
+  plug: Plug,
+  server: Server,
+  terminal: Terminal,
+  wifi: Wifi,
+  zap: Zap,
+};
 
 export function Skills() {
   return (
@@ -28,29 +48,18 @@ export function Skills() {
           <p className="text-xs font-semibold text-[#8A849F]">A growing toolkit, one project at a time.</p>
         </div>
 
-        <div className="skill-showcase mt-5">
-          {featuredSkills.map((skill) => (
-            <div className="skill-tile" key={skill.name}>
-              <span className={`skill-mark skill-mark-${skill.color}`} aria-hidden="true">{skill.mark}</span>
-              <b>{skill.name}</b>
-            </div>
+        <div className="skill-category-grid mt-6">
+          {skillGroups.map(([category, items]) => (
+            <article className="skill-category-card" key={category}>
+              <h3>{category}</h3>
+              <ul>{items.map((item) => {
+                const Icon = skillIcons[item.icon] ?? Code2;
+                return <li key={item.name}><Icon aria-hidden="true" />{item.name}</li>;
+              })}</ul>
+            </article>
           ))}
-          <details className="skill-more">
-            <summary>
-              <span className="skill-mark skill-mark-more" aria-hidden="true">···</span>
-              <b>More</b>
-            </summary>
-            <div className="skill-more-content">
-              <p>{allSkillCount} skills and tools across programming, development, databases, and IoT.</p>
-              {skillGroups.map(([category, items]) => (
-                <div className="skill-more-group" key={category}>
-                  <b>{category}</b>
-                  <span>{items.map((item) => item.name).join(" · ")}</span>
-                </div>
-              ))}
-            </div>
-          </details>
         </div>
+        <p className="mt-4 text-xs text-muted">{allSkillCount} skills and tools listed; no proficiency scores.</p>
       </div>
     </section>
   );
