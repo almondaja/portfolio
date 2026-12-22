@@ -9,11 +9,11 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
     <article
       data-project-card
       data-project-slug={project.slug}
-      className="group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45"
+      className="project-card group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45"
     >
       <div
-        className={`bench-grid border-b border-paper/10 p-4 ${
-          featured ? "h-44 md:h-48" : "h-36"
+        className={`project-cover border-b border-paper/10 p-4 ${
+          featured ? "project-cover-featured h-44 md:h-48" : "bench-grid h-36"
         }`}
       >
         <ProjectDiagram

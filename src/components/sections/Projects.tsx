@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { StatusLed } from "@/components/ui/StatusLed";
 import { ProjectCard } from "./ProjectCard";
@@ -14,16 +14,16 @@ export function Projects() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-[220px] flex-1">
-            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
+            <p className="section-eyebrow"><Sparkles size={14} /> My projects</p>
+            <h2 className="mt-3 text-3xl font-black tracking-[-.05em] text-[#292542] md:text-4xl">Featured projects</h2>
             <p className="mt-4 text-lg text-muted">
-              Things I&apos;ve built and continue to improve.
+              A few things I&apos;ve built and continue to improve.
             </p>
           </div>
         </div>
 
         <div className="mt-10">
-          <h3 className="font-serif text-2xl text-paper">Featured projects</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {featuredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} featured />
             ))}
@@ -31,7 +31,7 @@ export function Projects() {
         </div>
 
         <div className="mt-10">
-          <h3 className="font-serif text-2xl text-paper">Other builds</h3>
+          <h3 className="font-serif text-2xl text-paper">More projects</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {otherProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />

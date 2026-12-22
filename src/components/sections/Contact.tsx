@@ -1,90 +1,64 @@
-import { GitBranch, Link as LinkIcon, Mail, MapPin } from "lucide-react";
+import { ArrowRight, GitBranch, Link as LinkIcon, Mail, MapPin, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { personalInfo } from "@/data/portfolio";
 
-const links = [
-  {
-    label: "Email",
-    value: personalInfo.email,
-    href: `mailto:${personalInfo.email}`,
-    icon: Mail,
-    external: false,
-  },
-  {
-    label: "GitHub",
-    value: personalInfo.github.replace(/^https?:\/\/(www\.)?/, ""),
-    href: personalInfo.github,
-    icon: GitBranch,
-    external: true,
-  },
-  {
-    label: "LinkedIn",
-    value: personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
-    href: personalInfo.linkedin,
-    icon: LinkIcon,
-    external: true,
-  },
+const socialLinks = [
+  { label: "GitHub", href: personalInfo.github, icon: GitBranch },
+  { label: "LinkedIn", href: personalInfo.linkedin, icon: LinkIcon },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="section-trace pb-16 pt-20 md:pb-20 md:pt-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-[220px] flex-1">
-            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Contact</h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-              Have a collaboration in mind, or just want to talk tech? Send a note.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-8 min-w-0 rounded-xl border border-paper/10 bg-panel p-6 md:p-10">
-          <div className="grid min-w-0 gap-10 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="font-mono text-xs text-board">Email</p>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="mt-2 inline-block max-w-full break-all font-serif text-2xl leading-tight text-paper underline decoration-copper/60 underline-offset-8 transition-colors hover:text-copper md:text-4xl"
-              >
-                {personalInfo.email}
+    <section id="contact" className="contact-section pt-16 md:pt-24">
+      <div className="mx-auto max-w-7xl px-6 pb-16 md:pb-20">
+        <div className="contact-card relative overflow-hidden rounded-[30px] border border-violet-100 p-7 md:p-12">
+          <div aria-hidden="true" className="contact-card-orb" />
+          <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
+              <p className="section-eyebrow"><Sparkles size={14} /> Let&apos;s connect</p>
+              <h2 className="mt-3 max-w-[16ch] text-3xl font-black leading-tight tracking-[-.05em] text-[#292542] md:text-5xl">
+                Have an idea? Let&apos;s make it real.
+              </h2>
+              <p className="mt-4 max-w-[58ch] leading-7 text-[#716C88]">
+                Have a collaboration in mind, or just want to talk tech? Send me a note.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#776F96]">
+                <MapPin size={15} className="text-[#8155F7]" />
+                {personalInfo.location}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-3 lg:items-end">
+              <a href={`mailto:${personalInfo.email}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8155F7] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-violet-300/40 transition-all hover:-translate-y-1 hover:bg-[#7044E7]">
+                <Mail size={16} /> Say hello <ArrowRight size={16} />
               </a>
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-muted">
-                <span>{personalInfo.availability}</span>
-                <span>{personalInfo.location}</span>
-                <span>{personalInfo.role}</span>
+              <span className="max-w-full break-all text-xs font-semibold text-[#8983A2]">{personalInfo.email}</span>
+              <div className="mt-1 flex gap-2">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-violet-100 bg-white/80 text-[#71668F] transition-colors hover:border-violet-300 hover:text-[#8155F7]">
+                    <Icon size={17} />
+                  </a>
+                ))}
               </div>
             </div>
-
-            <div className="min-w-0 lg:col-span-5">
-              <ul className="space-y-3">
-                {links.map(({ label, value, href, icon: Icon, external }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-lg border border-paper/10 bg-bench/50 px-4 py-3 transition-colors hover:border-copper/50"
-                    >
-                      <span className="flex shrink-0 items-center gap-3 font-mono text-xs text-paper/80">
-                        <Icon className="h-4 w-4 text-copper" aria-hidden="true" />
-                        {label}
-                      </span>
-                      <span className="min-w-0 truncate font-mono text-[11px] text-muted">{value}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-3 border-t border-paper/10 pt-6 font-mono text-[11px] text-muted/80 sm:flex-row sm:items-center sm:justify-between">
-            <p>Built with Next.js, Tailwind CSS, Framer Motion &amp; by Audrey Raymond.</p>
-            <p className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-board" aria-hidden="true" />
-              {personalInfo.location}
-            </p>
           </div>
         </div>
       </div>
+
+      <footer className="portfolio-footer">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="Audrey Raymond home">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#9B70FF] to-[#67AFFF] text-sm font-black text-white">AR</span>
+            <span>
+              <b className="block text-sm text-white">{personalInfo.name}</b>
+              <small className="text-[11px] text-white/55">Build. Explore. Innovate.</small>
+            </span>
+          </Link>
+          <p className="text-xs text-white/45">Made with curiosity, code, and a little bit of magic.</p>
+          <a href={`mailto:${personalInfo.email}`} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-xs font-bold text-white transition-colors hover:border-white/60 hover:bg-white/10">
+            Contact me <ArrowRight size={14} />
+          </a>
+        </div>
+      </footer>
     </section>
   );
 }

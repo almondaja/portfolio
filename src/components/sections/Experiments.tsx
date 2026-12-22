@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { experiments } from "@/data/portfolio";
 import { ProjectDiagram } from "@/components/ui/ProjectDiagram";
 import { StatusLed } from "@/components/ui/StatusLed";
@@ -10,7 +10,8 @@ export function Experiments() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-[220px] flex-1">
-            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Experiments</h2>
+            <p className="section-eyebrow"><Sparkles size={14} /> Playground</p>
+            <h2 className="mt-3 text-3xl font-black tracking-[-.05em] text-[#292542] md:text-4xl">Curiosity in progress</h2>
             <p className="mt-4 text-lg text-muted">
               Prototypes, playgrounds, and technical detours.
             </p>
