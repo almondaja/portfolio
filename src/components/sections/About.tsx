@@ -1,53 +1,68 @@
-import { personalInfo } from "@/data/portfolio";
+import Image from "next/image";
+import { MapPin, Sparkles } from "lucide-react";
+import { personalInfo, projects, experiments, skills } from "@/data/portfolio";
+
+const skillCount = Object.values(skills).reduce((total, items) => total + items.length, 0);
+const journey = [
+  { label: "Right now", detail: personalInfo.role },
+  { label: "Exploring", detail: personalInfo.interests.slice(2).join(", ") },
+  { label: "Looking ahead", detail: personalInfo.availability },
+];
 
 export function About() {
   return (
-    <section id="about" className="section-trace py-20 md:py-28">
+    <section id="about" className="about-section section-trace py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <h2 className="min-w-[220px] flex-1 font-serif text-4xl leading-tight text-paper md:text-5xl">
-            About me
-          </h2>
-        </div>
+        <div className="about-layout grid items-center gap-6 md:grid-cols-[160px_minmax(0,1fr)] lg:grid-cols-[200px_minmax(300px,1fr)_300px] lg:gap-8">
+          <div className="about-profile relative mx-auto w-full max-w-[220px]">
+            <div className="about-profile-glow" aria-hidden="true" />
+            <div className="about-profile-art">
+              <Image
+                src="/images/about-portrait.png"
+                alt="Illustrated portrait of a smiling developer wearing glasses"
+                width={156}
+                height={150}
+                className="about-profile-image"
+              />
+            </div>
+          </div>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="max-w-[66ch] text-lg leading-relaxed text-muted md:text-xl">
+          <div className="about-copy">
+            <p className="section-eyebrow"><Sparkles size={14} /> About me</p>
+            <h2 className="mt-2 text-3xl font-black leading-tight tracking-[-.055em] text-[#292542] md:text-4xl">
+              Nice to meet <span className="gradient-text">you!</span>
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-sm leading-6 text-[#716C88] md:text-base">
               {personalInfo.bio}
             </p>
-            <p className="mt-6 font-mono text-xs text-board">
-              {personalInfo.role} · {personalInfo.location}
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#776F96]">
+              <MapPin size={14} className="text-[#8155F7]" />
+              {personalInfo.location}
             </p>
+            <div className="mt-4 grid max-w-md grid-cols-3 gap-2">
+              <div className="about-stat"><b>{projects.length}+</b><small>Projects</small></div>
+              <div className="about-stat"><b>{skillCount}+</b><small>Skills &amp; tools</small></div>
+              <div className="about-stat"><b>{experiments.length}</b><small>Experiments</small></div>
+            </div>
           </div>
 
-          <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-paper/10 bg-panel p-6">
-              <h3 className="font-mono text-xs text-board">Interests</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {personalInfo.interests.map((interest) => (
-                  <li
-                    key={interest}
-                    className="rounded-md border border-paper/10 bg-bench/50 px-3 py-1.5 font-mono text-xs text-paper/85"
-                  >
-                    {interest}
-                  </li>
-                ))}
-              </ul>
+          <aside className="journey-card">
+            <div className="journey-card-heading">
+              <span className="journey-icon"><Sparkles size={15} /></span>
+              <h3>My journey</h3>
             </div>
-            <div className="rounded-xl border border-paper/10 bg-panel p-6">
-              <h3 className="font-mono text-xs text-copper">Personality</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {personalInfo.personality.map((trait) => (
-                  <li
-                    key={trait}
-                    className="rounded-md border border-paper/10 bg-bench/50 px-3 py-1.5 font-mono text-xs text-paper/85"
-                  >
-                    {trait}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <ol>
+              {journey.map((step, index) => (
+                <li key={step.label} className="journey-step">
+                  <span className="journey-marker" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <b>{step.label}</b>
+                    <p>{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </div>
       </div>
     </section>

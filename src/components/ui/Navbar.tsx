@@ -6,11 +6,15 @@ import { useState } from "react";
 
 const navItems = [
   { href: "/#home", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#skills", label: "Skills" },
   { href: "/#projects", label: "Projects" },
-  { href: "/#experiments", label: "Experiments" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
+];
+
+const mobileItems = [
+  ...navItems,
+  { href: "/#experiments", label: "Experiments" },
 ];
 
 export function Navbar() {
@@ -30,6 +34,9 @@ export function Navbar() {
             </Link>
           ))}
         </div>
+        <Link href="/#contact" className="hidden min-h-10 items-center gap-2 rounded-full bg-[#211D3B] px-4 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5 md:inline-flex">
+          Let&apos;s talk <span aria-hidden="true">↗</span>
+        </Link>
         <button type="button" className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-white text-[#514777] md:hidden" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} aria-controls="mobile-nav">
           {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -38,7 +45,7 @@ export function Navbar() {
         {isOpen && (
           <motion.div id="mobile-nav" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.18}} className="border-t border-violet-100 bg-[#FBFAFF] px-6 pb-5 pt-2 shadow-xl md:hidden">
             <div className="flex flex-col">
-              {navItems.map((item) => <Link key={item.href} href={item.href} className="flex min-h-12 items-center border-b border-violet-100/70 text-sm font-bold text-[#625A7D] last:border-0 hover:text-[#8155F7]" onClick={() => setIsOpen(false)}>{item.label}</Link>)}
+              {mobileItems.map((item) => <Link key={item.href} href={item.href} className="flex min-h-12 items-center border-b border-violet-100/70 text-sm font-bold text-[#625A7D] last:border-0 hover:text-[#8155F7]" onClick={() => setIsOpen(false)}>{item.label}</Link>)}
             </div>
           </motion.div>
         )}

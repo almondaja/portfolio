@@ -9,20 +9,36 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
     <article
       data-project-card
       data-project-slug={project.slug}
-      className="group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45"
+      className="project-card group flex flex-col overflow-hidden rounded-xl border border-paper/10 bg-panel transition-colors duration-200 hover:border-copper/45"
     >
-      <div
-        className={`bench-grid border-b border-paper/10 p-4 ${
-          featured ? "h-44 md:h-48" : "h-36"
-        }`}
-      >
+      <div className={`project-cover border-b border-paper/10 p-4 ${featured ? "project-cover-featured h-40 md:h-44" : "bench-grid h-36"}`}>
         <ProjectDiagram
           slug={project.slug}
           className="transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transform-none"
         />
+        {featured && (
+          <div className="project-cover-info">
+            <div>
+              <h3>{project.name}</h3>
+              <p>{project.technologies.slice(0, 3).join(" · ")}</p>
+            </div>
+            <Link href={`/projects/${project.slug}`} aria-label={`View ${project.name} details`} className="project-cover-arrow">
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5 md:p-6">
+      <div className={`flex flex-1 flex-col ${featured ? "project-featured-body p-3" : "p-5 md:p-6"}`}>
+        {featured ? (
+          <div className="project-featured-links">
+            <Link href={`/projects/${project.slug}`}>Project details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer">Live demo <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
+            )}
+          </div>
+        ) : (
+          <>
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-serif text-2xl leading-tight text-paper transition-colors group-hover:text-copper">
             {project.name}
@@ -73,6 +89,8 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             </a>
           )}
         </div>
+            </>
+        )}
       </div>
     </article>
   );

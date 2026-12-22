@@ -1,79 +1,47 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { projects } from "@/data/portfolio";
-import { StatusLed } from "@/components/ui/StatusLed";
 import { ProjectCard } from "./ProjectCard";
 
 export function Projects() {
   const featuredProjects = projects.filter((project) => project.featured && !project.coursework);
-  const otherProjects = projects.filter((project) => !project.featured && !project.coursework);
-  const courseworkProjects = projects.filter((project) => project.coursework);
+  const otherProjects = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="section-trace py-20 md:py-28">
+    <section id="projects" className="projects-section section-trace py-10 md:py-14">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-[220px] flex-1">
-            <h2 className="font-serif text-4xl leading-tight text-paper md:text-5xl">Projects</h2>
-            <p className="mt-4 text-lg text-muted">
-              Things I&apos;ve built and continue to improve.
-            </p>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="section-eyebrow"><Sparkles size={14} /> My projects</p>
+            <h2 className="mt-2 text-2xl font-black tracking-[-.05em] text-[#292542] md:text-3xl">Featured projects</h2>
           </div>
+          <a href={projects[0]?.github ?? "#contact"} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1 text-xs font-extrabold text-[#61568D] transition-colors hover:text-[#8155F7] sm:inline-flex">
+            View on GitHub <ArrowRight size={14} />
+          </a>
         </div>
 
-        <div className="mt-10">
-          <h3 className="font-serif text-2xl text-paper">Featured projects</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} featured />
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-10">
-          <h3 className="font-serif text-2xl text-paper">Other builds</h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {otherProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-10 overflow-hidden rounded-xl border border-paper/10 bg-panel">
-          <div className="border-b border-paper/10 p-5">
-            <h3 className="font-serif text-2xl text-paper">Coursework</h3>
-          </div>
-          <ul className="divide-y divide-paper/10">
-            {courseworkProjects.map((project) => (
-              <li
-                key={project.id}
-                data-project-card
-                data-project-slug={project.slug}
-                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
-              >
-                <div className="min-w-0">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="font-serif text-lg text-paper transition-colors hover:text-copper"
-                  >
-                    {project.name}
-                  </Link>
-                  <p className="mt-1 font-mono text-[10px] text-muted">
-                    {project.technologies.slice(0, 3).join(" · ")}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  {project.status && <StatusLed status={project.status} />}
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-board transition-colors hover:text-paper"
-                  >
-                    Details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className="featured-project-grid mt-5">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} featured />
+          ))}
+          <details className="more-projects-card">
+            <summary>
+              <span className="more-projects-plus">+</span>
+              <b>More Projects</b>
+              <small>Explore more builds</small>
+              <ArrowDown className="more-projects-arrow" size={15} aria-hidden="true" />
+            </summary>
+            <div className="more-projects-expanded">
+              <div className="more-projects-expanded-heading">
+                <h3>More things I&apos;ve built</h3>
+                <p>{otherProjects.length} projects and coursework</p>
+              </div>
+              <div className="more-projects-grid">
+                {otherProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
