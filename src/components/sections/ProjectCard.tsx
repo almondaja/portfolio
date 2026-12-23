@@ -25,7 +25,14 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-extrabold leading-tight text-[#292542]">{project.name}</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-extrabold leading-tight text-[#292542]">{project.name}</h3>
+            {project.coursework === true && (
+              <span className="rounded-full border border-violet-200 bg-[#F7F5FF] px-2.5 py-0.5 font-mono text-[10px] text-[#65558d]">
+                Coursework
+              </span>
+            )}
+          </div>
           <StatusLed status={project.status ?? "Complete"} />
         </div>
         <p className="mt-3 flex-1 text-sm leading-6 text-[#716C88]">{project.description}</p>
