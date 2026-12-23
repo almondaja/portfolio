@@ -16,9 +16,12 @@ function useMediaQuery(query: string) {
 }
 
 export function CustomCursor() {
+  // Self-disable guards: reduced-motion users keep the native OS cursor (a11y),
+  // and touch/coarse-pointer devices have no cursor to replace.
   const isDesktop = useMediaQuery("(min-width: 1024px) and (pointer: fine)");
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const active = isDesktop && !reduceMotion;
+  const isCoarse = useMediaQuery("(pointer: coarse)");
+  const active = isDesktop && !reduceMotion && !isCoarse;
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
