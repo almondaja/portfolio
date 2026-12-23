@@ -5,6 +5,7 @@ import {
   products,
   productsConfig,
   productAccents,
+  buyMailto,
   type Product,
   type ProductAccentId,
 } from "@/data/products";
@@ -52,14 +53,24 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
             {product.price}
           </p>
         )}
-        <button
-          type="button"
-          disabled={product.soldOut}
-          className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-45"
-          style={{ backgroundColor: accent }}
-        >
-          {product.soldOut ? "Habis" : "Beli"}
-        </button>
+        {product.soldOut ? (
+          <button
+            type="button"
+            disabled
+            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white opacity-45"
+            style={{ backgroundColor: accent }}
+          >
+            Habis
+          </button>
+        ) : (
+          <a
+            href={buyMailto(product)}
+            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white transition-opacity hover:opacity-90"
+            style={{ backgroundColor: accent }}
+          >
+            Beli via email
+          </a>
+        )}
       </div>
     </article>
   );

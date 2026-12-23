@@ -3,6 +3,8 @@
 // (contoh: `import { products as externalProducts } from "../../<folder>/produk";`)
 // dan array di bawah diisi dari situ. Struktur Product di bawah adalah kontraknya.
 
+import { personalInfo } from "./portfolio";
+
 export type Product = {
   id: string;
   name: string;
@@ -27,7 +29,26 @@ export const productsConfig: ProductsConfig = {
   note: "Produk segera hadir.",
 };
 
-export const products: Product[] = [];
+// Email pembelian — ambil dari identitas situs, satu sumber.
+export const purchaseEmail = personalInfo.email;
+
+export function buyMailto(product: Product): string {
+  const subject = `Beli ${product.name}`;
+  const body = `Halo, aku mau beli ${product.name}${product.price ? ` (${product.price})` : ""}. Tolong kirim instruksi pembayarannya.`;
+  return `mailto:${purchaseEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export const products: Product[] = [
+  {
+    id: "launchpad",
+    name: "LaunchPad",
+    description:
+      "20 komponen landing page siap copy-paste untuk Next.js. Tujuh keluarga section (hero, pricing, feature, testimonial, FAQ, CTA, footer), design system dengan token light/dark, dan dokumentasi lengkap.",
+    category: "Template",
+    price: "$29",
+    badge: "Baru",
+  },
+];
 
 export const productAccents = [
   { id: "violet", label: "Violet", color: "#8155F7" },
