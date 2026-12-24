@@ -1,16 +1,16 @@
 import Image from "next/image";
 
-/** All 15 character styles sliced from karakter.png at native resolution. */
+/** All character poses, generated at 764x892 and cut out on a transparent background. */
 export const CHARACTER_STYLES = Array.from(
-  { length: 15 },
-  (_, index) => `/images/character/style-${index + 1}.png`,
+  { length: 8 },
+  (_, index) => `/images/character/style-${index + 1}.webp`,
 );
 
-export const CHARACTER_WIDTH = 382;
-export const CHARACTER_HEIGHT = 446;
+export const CHARACTER_WIDTH = 764;
+export const CHARACTER_HEIGHT = 892;
 
 type CharacterSpriteProps = {
-  /** Zero-based style index; wraps around the 15 styles. */
+  /** Zero-based style index; wraps around the 8 poses. */
   index?: number;
   alt?: string;
   className?: string;

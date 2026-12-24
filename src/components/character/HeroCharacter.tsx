@@ -7,7 +7,7 @@ import { CHARACTER_STYLES, CharacterSprite } from "./CharacterSprite";
 const STYLE_INTERVAL_MS = 3800;
 
 /**
- * Hero mascot: cycles through all 15 HD sprites, floats via CSS, leans toward
+ * Hero mascot: cycles through all 8 poses, floats via CSS, leans toward
  * the pointer through CSS variables (no React re-render per pointer move),
  * and pops to the next style on click.
  */
