@@ -14,6 +14,9 @@ export type Product = {
   image?: string; // path ke /public, misal "/images/produk/foo.png"
   badge?: string; // misal "Best seller", "Baru"
   soldOut?: boolean;
+  highlights?: string[]; // poin fitur di kartu produk
+  demo?: string; // URL live demo eksternal
+  github?: string; // URL repo GitHub
 };
 
 // Tema & tampilan toko (bisa disesuaikan di page /produk via switcher).
@@ -43,7 +46,17 @@ export const products: Product[] = [
     id: "launchpad",
     name: "LaunchPad",
     description:
-      "20 komponen landing page siap copy-paste untuk Next.js. Tujuh keluarga section (hero, pricing, feature, testimonial, FAQ, CTA, footer), design system dengan token light/dark, dan dokumentasi lengkap.",
+      "Kit landing page siap copy-paste untuk Next.js: 20 komponen section TypeScript dari 7 keluarga (hero, pricing, feature, testimonial, FAQ, CTA, footer). Semua komponen memakai token warna CSS light/dark, server-rendered secara default, dan bisa di-rebrand hanya dengan remap token --lp-*. Dilengkapi DESIGN.md, preview site 9 route, dan lisensi MIT.",
+    highlights: [
+      "20 section × 7 keluarga — 3 hero, 3 pricing, 3 feature, 3 testimonial, 2 FAQ, 3 CTA, 3 footer",
+      "Token light/dark otomatis via CSS variables — remap sekali, 20 komponen ikut berubah",
+      "Hanya 3 client component (PricingWithToggle, FaqAccordion, FooterNewsletter); sisanya server-rendered",
+      "Preview site lengkap: / , /sections , dan 7 route per-keluarga",
+      "Next.js 16, React 19, TypeScript, Tailwind CSS 4, lucide-react — tanpa UI kit eksternal",
+    ],
+    image: "/images/produk/launchpad-cover.png",
+    demo: "https://launchpad-v1-two.vercel.app",
+    github: "https://github.com/almondaja/launchpad",
     category: "Template",
     price: "$29",
     badge: "Baru",

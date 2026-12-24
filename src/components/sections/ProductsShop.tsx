@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ExternalLink, GitBranch } from "lucide-react";
 import {
   products,
   productsConfig,
@@ -17,12 +18,12 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
       style={{ borderColor: `${accent}22` }}
     >
       <div
-        className="relative flex h-40 items-center justify-center overflow-hidden border-b border-violet-100 p-4"
+        className={`relative flex h-40 items-center justify-center overflow-hidden border-b border-violet-100 ${product.image ? "" : "p-4"}`}
         style={{ background: `linear-gradient(135deg, ${accent}18, transparent 70%)` }}
       >
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.image} alt={product.name} className="h-full w-full object-contain" loading="lazy" />
+          <img src={product.image} alt={`${product.name} preview`} className="h-full w-full object-cover object-top" loading="lazy" />
         ) : (
           <span aria-hidden="true" className="text-4xl font-black" style={{ color: `${accent}55` }}>
             {product.name.slice(0, 2).toUpperCase()}
@@ -47,7 +48,50 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
             {product.category}
           </span>
         </div>
-        <p className="mt-3 flex-1 text-sm leading-6 text-[#716C88]">{product.description}</p>
+        <div className="flex-1">
+          <p className="mt-3 text-sm leading-6 text-[#716C88]">{product.description}</p>
+          {product.highlights && product.highlights.length > 0 && (
+            <ul className="mt-3 space-y-1.5" aria-label={`${product.name} highlights`}>
+              {product.highlights.map((item) => (
+                <li key={item} className="flex gap-2 text-xs leading-5 text-[#716C88]">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
+                    style={{ backgroundColor: accent }}
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {(product.demo || product.github) && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {product.demo && (
+              <a
+                href={product.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-extrabold transition-colors hover:bg-[#F7F5FF]"
+                style={{ borderColor: `${accent}33`, color: accent }}
+              >
+                Live demo <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            )}
+            {product.github && (
+              <a
+                href={product.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${product.name} di GitHub`}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-extrabold transition-colors hover:bg-[#F7F5FF]"
+                style={{ borderColor: `${accent}33`, color: accent }}
+              >
+                <GitBranch size={14} aria-hidden="true" /> GitHub
+              </a>
+            )}
+          </div>
+        )}
         {product.price && (
           <p className="mt-4 font-mono text-sm font-bold" style={{ color: accent }}>
             {product.price}
@@ -57,7 +101,7 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
           <button
             type="button"
             disabled
-            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white opacity-45"
+            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white opacity-45"
             style={{ backgroundColor: accent }}
           >
             Habis
@@ -65,7 +109,7 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
         ) : (
           <a
             href={buyMailto(product)}
-            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white transition-opacity hover:opacity-90"
+            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-xs font-extrabold text-white transition-opacity hover:opacity-90"
             style={{ backgroundColor: accent }}
           >
             Beli via email
