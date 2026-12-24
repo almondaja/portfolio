@@ -1,32 +1,14 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useActiveSection } from "@/lib/useActiveSection";
 
-const sections = ["home", "about", "skills", "projects", "experiments", "contact"];
+const sections = ["home", "about", "skills", "projects", "experiments", "contact"] as const;
 
 export function CircuitRail() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  const [active, setActive] = useState("home");
-
-  useEffect(() => {
-    const elements = sections
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => element !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+  const active = useActiveSection(sections);
 
   return (
     <div

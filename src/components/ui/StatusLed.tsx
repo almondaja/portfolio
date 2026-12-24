@@ -6,6 +6,7 @@ const ledColors: Record<string, string> = {
   Prototype: "bg-[#77738E]",
   Research: "bg-[#77738E]",
   Featured: "bg-[#8155F7]",
+  Concept: "bg-[#77738E]",
 };
 
 export function StatusLed({ status }: { status: string }) {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { personalInfo, projects, siteUrl, skills } from "./portfolio";
+import { experiments, personalInfo, projects, siteUrl, skills } from "./portfolio";
+import { products } from "./products";
 
 describe("portfolio data", () => {
   it("every project has a unique slug", () => {
@@ -31,5 +32,23 @@ describe("portfolio data", () => {
   it("site identity is non-empty", () => {
     expect(personalInfo.name.trim().length).toBeGreaterThan(0);
     expect(() => new URL(siteUrl)).not.toThrow();
+  });
+
+  it("every experiment has a unique slug", () => {
+    const slugs = experiments.map((e) => e.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("every product has a unique id and valid links", () => {
+    const ids = products.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const p of products) {
+      expect(p.name.trim().length).toBeGreaterThan(0);
+      expect(p.description.trim().length).toBeGreaterThan(0);
+      for (const url of [p.demo, p.github].filter((u): u is string => Boolean(u))) {
+        expect(() => new URL(url)).not.toThrow();
+      }
+      if (p.image) expect(p.image.startsWith("/")).toBe(true);
+    }
   });
 });

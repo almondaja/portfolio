@@ -147,7 +147,7 @@ export function ProductsShop() {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{productsConfig.subtitle}</p>
           </div>
 
-          <div className="flex items-center gap-2" aria-label="Pilih tema warna">
+          <div className="flex items-center gap-2" role="group" aria-label="Pilih tema warna">
             {productAccents.map((item) => (
               <button
                 key={item.id}
@@ -166,7 +166,7 @@ export function ProductsShop() {
         </div>
 
         {categories.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
             {["all", ...categories].map((cat) => {
               const label = cat === "all" ? "Semua" : cat;
               const isActive = category === cat;
@@ -175,6 +175,7 @@ export function ProductsShop() {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
+                  aria-pressed={isActive}
                   className="rounded-full border px-3 py-1.5 text-xs font-extrabold transition-colors"
                   style={{
                     borderColor: isActive ? current.color : "#E6E0F7",

@@ -16,6 +16,18 @@ export function HeroCharacter({ className = "" }: { className?: string }) {
   const reducedMotion = useReducedMotion();
   const [styleIndex, setStyleIndex] = useState(0);
   const [reacting, setReacting] = useState(false);
+  const reactTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (reactTimer.current !== null) window.clearTimeout(reactTimer.current);
+  }, []);
+
+  const showNextStyle = () => {
+    setStyleIndex((index) => (index + 1) % CHARACTER_STYLES.length);
+    setReacting(true);
+    if (reactTimer.current !== null) window.clearTimeout(reactTimer.current);
+    reactTimer.current = window.setTimeout(() => setReacting(false), 650);
+  };
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -53,14 +65,17 @@ export function HeroCharacter({ className = "" }: { className?: string }) {
   return (
     <div
       ref={ref}
-      role="img"
-      aria-label="Raymond's chibi mascot"
+      role="button"
+      tabIndex={0}
+      aria-label="Show another style of Raymond's mascot"
       data-character-style={styleIndex + 1}
       className={`hero-character relative cursor-pointer select-none ${className}`}
-      onClick={() => {
-        setStyleIndex((index) => (index + 1) % CHARACTER_STYLES.length);
-        setReacting(true);
-        window.setTimeout(() => setReacting(false), 650);
+      onClick={showNextStyle}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showNextStyle();
+        }
       }}
     >
       <div className={reducedMotion ? "hero-character-float" : "hero-character-float float-slow"}>
