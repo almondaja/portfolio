@@ -3,7 +3,6 @@ import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { Navbar } from "@/components/ui/Navbar";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { siteUrl } from "@/data/portfolio";
 
 const plexMono = IBM_Plex_Mono({
@@ -44,7 +43,6 @@ export default function RootLayout({
           Skip to content
         </Link>
         <Navbar />
-        <CustomCursor />
         {children}
       </body>
     </html>
