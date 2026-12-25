@@ -61,6 +61,25 @@ export const products: Product[] = [
     price: "$29",
     badge: "Baru",
   },
+  {
+    id: "brokerlens",
+    name: "BrokerLens",
+    description:
+      "Simulator broker MQTT yang berjalan 100% di browser — tanpa install, tanpa server. Cocok untuk belajar IoT, mengajar konsep pub/sub, atau mendemokan ketahanan sistem ke klien. Dilengkapi tur panduan 60 detik, mode Dasar/Ahli, dan skenario nyata satu klik.",
+    highlights: [
+      "Simulasi MQTT lengkap: QoS 0/1/2, retained messages, LWT, wildcard topic",
+      "Panduan interaktif 60 detik — orang awam langsung paham",
+      "Mode Dasar vs Ahli: jargon diterjemahkan jadi bahasa manusia",
+      "Skenario nyata satu klik: rumah pintar, internet putus, device mati, broker restart",
+      "Injeksi gangguan: packet loss, latency, broker down, disconnect perangkat",
+      "100% di browser (Web Worker) — privasi aman, tanpa server",
+    ],
+    image: "/images/produk/brokerlens-cover.svg",
+    demo: "https://brokerlens-sage.vercel.app",
+    github: "https://github.com/almondaja/brokerlens",
+    category: "Tools",
+    badge: "Baru",
+  },
 ];
 
 export const productAccents = [
