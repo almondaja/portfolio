@@ -80,6 +80,25 @@ export const products: Product[] = [
     category: "Tools",
     badge: "Baru",
   },
+  {
+    id: "bookingdp",
+    name: "BookingDP",
+    description:
+      "Aplikasi web booking lapangan futsal dengan pembayaran DP online — dari pelanggan pilih lapangan, tanggal, dan jam sampai bayar via Midtrans Snap. Dilengkapi dashboard admin untuk mengelola lapangan, harga per jam, jam buka, persentase DP, booking manual, dan konfirmasi pelunasan.",
+    highlights: [
+      "Pelanggan booking tanpa login: pilih jadwal real-time, isi nama & WhatsApp, bayar DP via Midtrans Snap",
+      "Anti booking ganda di level database — partial unique index, slot ditahan 15 menit lalu dilepas otomatis",
+      "Status pembayaran hanya berubah lewat webhook Midtrans terverifikasi (idempotent)",
+      "Dashboard admin: kalender harian/mingguan, harga per jam, booking manual, batalkan, tandai lunas",
+      "Backend Go (chi + pgx) + PostgreSQL, frontend React + Vite + Tailwind mobile-first",
+      "Harga & nominal DP dihitung di server; zona waktu Asia/Jakarta, uang Rupiah",
+    ],
+    image: "/images/produk/bookingdp-cover.svg",
+    demo: "https://frontend-omega-rouge-44.vercel.app",
+    github: "https://github.com/almondaja/bookingdp",
+    category: "Aplikasi Web",
+    badge: "Baru",
+  },
 ];
 
 export const productAccents = [
