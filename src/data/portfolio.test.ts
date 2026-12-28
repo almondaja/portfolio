@@ -49,6 +49,12 @@ describe("portfolio data", () => {
         expect(() => new URL(url)).not.toThrow();
       }
       if (p.image) expect(p.image.startsWith("/")).toBe(true);
+      if (p.video) {
+        expect(p.video.src.startsWith("/") || URL.canParse(p.video.src)).toBe(true);
+        if (p.video.poster) {
+          expect(p.video.poster.startsWith("/") || URL.canParse(p.video.poster)).toBe(true);
+        }
+      }
     }
   });
 });

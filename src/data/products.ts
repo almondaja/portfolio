@@ -17,6 +17,11 @@ export type Product = {
   highlights?: string[]; // poin fitur di kartu produk
   demo?: string; // URL live demo eksternal
   github?: string; // URL repo GitHub
+  video?: {
+    src: string; // path ke /public, misal "/videos/foo-demo.mp4"
+    poster?: string; // opsional; fallback ke image
+    duration?: string; // label durasi, misal "0:25"
+  };
 };
 
 // Tema & tampilan toko (bisa disesuaikan di page /produk via switcher).
@@ -42,6 +47,29 @@ export function buyMailto(product: Product): string {
 }
 
 export const products: Product[] = [
+  {
+    id: "extkit",
+    name: "ExtKit",
+    description:
+      "Starter kit Chrome Extension + SaaS untuk menjual ekstensi berbayar tanpa membangun ulang backend-nya. Sudah termasuk extension Manifest V3 contoh (Page Notes), auth email/password tanpa vendor, billing demo/Stripe/Polar, lisensi dengan batas perangkat, dan dashboard pelanggan. Source code disertakan untuk kamu bangun ulang sesuai idemu.",
+    highlights: [
+      "Extension Manifest V3 siap muat: popup, active-tab scripting, local storage",
+      "Auth sendiri: scrypt hash + session cookie httpOnly, tanpa vendor auth",
+      "Billing satu env var: demo lokal, Stripe Checkout, atau Polar",
+      "Lisensi + device binding: Free 1 perangkat & 3 catatan, Pro 3 perangkat & unlimited",
+      "Dashboard pelanggan: plan, copy/rotate kunci, daftar perangkat",
+      "Next.js 16 + SQLite (node:sqlite) — tanpa database eksternal",
+    ],
+    image: "/images/produk/extkit-cover.png",
+    video: {
+      src: "/videos/extkit-demo.mp4",
+      poster: "/images/produk/extkit-video-poster.jpg",
+      duration: "0:25",
+    },
+    category: "Starter Kit",
+    price: "$69",
+    badge: "Baru",
+  },
   {
     id: "launchpad",
     name: "LaunchPad",

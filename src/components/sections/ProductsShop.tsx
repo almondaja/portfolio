@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ExternalLink, GitBranch } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ExternalLink, GitBranch, Play, X } from "lucide-react";
 import {
   products,
   productsConfig,
@@ -11,7 +11,15 @@ import {
   type ProductAccentId,
 } from "@/data/products";
 
-function ProductCard({ product, accent }: { product: Product; accent: string }) {
+function ProductCard({
+  product,
+  accent,
+  onPlayVideo,
+}: {
+  product: Product;
+  accent: string;
+  onPlayVideo: (product: Product) => void;
+}) {
   return (
     <article
       className="flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-violet-100 bg-white/90 transition-transform duration-200 hover:-translate-y-1"
@@ -65,8 +73,20 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
             </ul>
           )}
         </div>
-        {(product.demo || product.github) && (
+        {(product.video || product.demo || product.github) && (
           <div className="mt-4 flex flex-wrap gap-2">
+            {product.video && (
+              <button
+                type="button"
+                onClick={() => onPlayVideo(product)}
+                aria-label={`Putar video demo ${product.name}${product.video.duration ? ` (${product.video.duration})` : ""}`}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-extrabold transition-colors hover:bg-[#F7F5FF]"
+                style={{ borderColor: `${accent}33`, color: accent }}
+              >
+                <Play size={13} fill="currentColor" aria-hidden="true" />
+                {product.video.duration ? `Video demo ${product.video.duration}` : "Video demo"}
+              </button>
+            )}
             {product.demo && (
               <a
                 href={product.demo}
@@ -120,8 +140,76 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
   );
 }
 
+function VideoModal({ product, onClose }: { product: Product; onClose: () => void }) {
+  const video = product.video;
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previous?.focus();
+    };
+  }, [onClose]);
+
+  if (!video) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Video demo ${product.name}`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17152D]/80 p-4 backdrop-blur-sm sm:p-6"
+      onClick={onClose}
+    >
+      <div className="w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-extrabold text-white">{product.name} — video demo</p>
+            {video.duration && (
+              <p className="font-mono text-[11px] text-white/60">Durasi {video.duration}</p>
+            )}
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup video"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <video
+          key={video.src}
+          src={video.src}
+          poster={video.poster ?? product.image}
+          controls
+          autoPlay
+          muted
+          playsInline
+          preload="metadata"
+          className="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl"
+        >
+          Browser tidak mendukung pemutaran video. <a href={video.src}>Unduh video</a>.
+        </video>
+      </div>
+    </div>
+  );
+}
+
 export function ProductsShop() {
   const [accent, setAccent] = useState<ProductAccentId>("violet");
+  const [activeVideo, setActiveVideo] = useState<Product | null>(null);
+  const closeVideo = useCallback(() => setActiveVideo(null), []);
   const current = useMemo(
     () => productAccents.find((a) => a.id === accent) ?? productAccents[0],
     [accent],
@@ -197,11 +285,17 @@ export function ProductsShop() {
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((product) => (
-              <ProductCard key={product.id} product={product} accent={current.color} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                accent={current.color}
+                onPlayVideo={setActiveVideo}
+              />
             ))}
           </div>
         )}
       </div>
+      {activeVideo && <VideoModal product={activeVideo} onClose={closeVideo} />}
     </main>
   );
 }
