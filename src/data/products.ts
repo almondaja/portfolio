@@ -150,6 +150,13 @@ export const products: Product[] = [
       "Backend Go (chi + pgx) + PostgreSQL, frontend React + Vite + Tailwind mobile-first; warna brand & label unit dinamis",
     ],
     image: "/images/produk/slotkit-cover.svg",
+    video: {
+      src: "/videos/slotkit-promo.mp4",
+      poster: "/images/produk/slotkit-video-poster.jpg",
+      duration: "0:50",
+      label: "Video promosi",
+      aspect: "landscape",
+    },
     demo: "https://slotkit-demo.vercel.app",
     github: "https://github.com/almondaja/slotkit",
     category: "Template",
