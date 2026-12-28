@@ -136,6 +136,26 @@ export const products: Product[] = [
     category: "Aplikasi Web",
     badge: "Baru",
   },
+  {
+    id: "slotkit",
+    name: "SlotKit",
+    description:
+      "Template booking slot online + pembayaran DP untuk bisnis berbasis jadwal per jam — lapangan futsal, badminton, studio musik, salon, sampai rental PlayStation — tanpa mengubah kode. Pelanggan memilih unit, tanggal, dan jam lalu bayar DP via Midtrans Snap; pemilik memantau jadwal dan pembayaran dari dashboard admin. Sudah termasuk 5 preset data demo, runner migrasi, dan lisensi komersial.",
+    highlights: [
+      "Satu basis kode untuk banyak bisnis: preset futsal, badminton, studio, salon, rental — label unit, tema, tagline, dan harga diatur dari pengaturan",
+      "Pelanggan booking tanpa login: pilih unit, tanggal, jam; isi nama & WhatsApp; bayar DP via Midtrans Snap",
+      "Anti booking ganda di level database — partial unique index, slot ditahan 15 menit lalu dilepas otomatis",
+      "Status pembayaran hanya berubah lewat webhook Midtrans terverifikasi (idempotent), plus cek status manual",
+      "Dashboard admin: kalender harian/mingguan, ringkasan DP masuk, kelola unit, booking manual, tandai lunas",
+      "Backend Go (chi + pgx) + PostgreSQL, frontend React + Vite + Tailwind mobile-first; warna brand & label unit dinamis",
+    ],
+    image: "/images/produk/slotkit-cover.svg",
+    demo: "https://slotkit-demo.vercel.app",
+    github: "https://github.com/almondaja/slotkit",
+    category: "Template",
+    price: "Rp499rb",
+    badge: "Baru",
+  },
 ];
 
 export const productAccents = [

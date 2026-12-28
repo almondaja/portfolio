@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="SlotKit — template booking slot online dengan pembayaran DP Midtrans untuk lapangan, studio, salon, dan rental">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1030"/>
+      <stop offset="1" stop-color="#070919"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="0.08" cy="0.95" r="0.55">
+      <stop offset="0" stop-color="#FFB020" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFB020" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#FAFAF5" fill-opacity="0.07"/>
+    </pattern>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect width="1200" height="675" fill="url(#amberGlow)"/>
+
+  <!-- Grid slot samar di belakang tiket -->
+  <g fill="none" stroke="#FAFAF5" stroke-opacity="0.055" stroke-width="2.5">
+    <rect x="650" y="52" width="72" height="46" rx="8"/>
+    <rect x="736" y="52" width="72" height="46" rx="8"/>
+    <rect x="822" y="52" width="72" height="46" rx="8"/>
+    <rect x="908" y="52" width="72" height="46" rx="8"/>
+    <rect x="994" y="52" width="72" height="46" rx="8"/>
+    <rect x="1080" y="52" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="112" width="72" height="46" rx="8"/>
+    <rect x="736" y="112" width="72" height="46" rx="8"/>
+    <rect x="822" y="112" width="72" height="46" rx="8"/>
+    <rect x="908" y="112" width="72" height="46" rx="8"/>
+    <rect x="994" y="112" width="72" height="46" rx="8"/>
+    <rect x="1080" y="112" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="172" width="72" height="46" rx="8"/>
+    <rect x="736" y="172" width="72" height="46" rx="8"/>
+    <rect x="822" y="172" width="72" height="46" rx="8"/>
+    <rect x="908" y="172" width="72" height="46" rx="8"/>
+    <rect x="994" y="172" width="72" height="46" rx="8"/>
+    <rect x="1080" y="172" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="232" width="72" height="46" rx="8"/>
+    <rect x="736" y="232" width="72" height="46" rx="8"/>
+    <rect x="822" y="232" width="72" height="46" rx="8"/>
+    <rect x="908" y="232" width="72" height="46" rx="8"/>
+    <rect x="994" y="232" width="72" height="46" rx="8"/>
+    <rect x="1080" y="232" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="292" width="72" height="46" rx="8"/>
+    <rect x="736" y="292" width="72" height="46" rx="8"/>
+    <rect x="822" y="292" width="72" height="46" rx="8"/>
+    <rect x="908" y="292" width="72" height="46" rx="8"/>
+    <rect x="994" y="292" width="72" height="46" rx="8"/>
+    <rect x="1080" y="292" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="352" width="72" height="46" rx="8"/>
+    <rect x="736" y="352" width="72" height="46" rx="8"/>
+    <rect x="822" y="352" width="72" height="46" rx="8"/>
+    <rect x="908" y="352" width="72" height="46" rx="8"/>
+    <rect x="994" y="352" width="72" height="46" rx="8"/>
+    <rect x="1080" y="352" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="412" width="72" height="46" rx="8"/>
+    <rect x="736" y="412" width="72" height="46" rx="8"/>
+    <rect x="822" y="412" width="72" height="46" rx="8"/>
+    <rect x="908" y="412" width="72" height="46" rx="8"/>
+    <rect x="994" y="412" width="72" height="46" rx="8"/>
+    <rect x="1080" y="412" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="472" width="72" height="46" rx="8"/>
+    <rect x="736" y="472" width="72" height="46" rx="8"/>
+    <rect x="822" y="472" width="72" height="46" rx="8"/>
+    <rect x="908" y="472" width="72" height="46" rx="8"/>
+    <rect x="994" y="472" width="72" height="46" rx="8"/>
+    <rect x="1080" y="472" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="532" width="72" height="46" rx="8"/>
+    <rect x="736" y="532" width="72" height="46" rx="8"/>
+    <rect x="822" y="532" width="72" height="46" rx="8"/>
+    <rect x="908" y="532" width="72" height="46" rx="8"/>
+    <rect x="994" y="532" width="72" height="46" rx="8"/>
+    <rect x="1080" y="532" width="72" height="46" rx="8"/>
+
+    <rect x="650" y="592" width="72" height="46" rx="8"/>
+    <rect x="736" y="592" width="72" height="46" rx="8"/>
+    <rect x="822" y="592" width="72" height="46" rx="8"/>
+    <rect x="908" y="592" width="72" height="46" rx="8"/>
+    <rect x="994" y="592" width="72" height="46" rx="8"/>
+    <rect x="1080" y="592" width="72" height="46" rx="8"/>
+  </g>
+
+  <!-- Blok kiri -->
+  <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+    <rect x="70" y="64" width="318" height="36" rx="18" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-opacity="0.6"/>
+    <circle cx="90" cy="82" r="5" fill="#A78BFA"/>
+    <text x="104" y="87" fill="#DDD6FE" font-size="13" font-weight="700" letter-spacing="1.6">TEMPLATE BOOKING SLOT ONLINE</text>
+
+    <text x="66" y="198" font-size="88" font-weight="900" letter-spacing="-3.5" fill="#FAFAF5">Slot<tspan fill="url(#brand)">Kit</tspan></text>
+
+    <text x="70" y="244" font-size="21" font-weight="500" fill="#CFCBE8">Booking online + bayar DP untuk banyak bisnis.</text>
+
+    <g font-size="13" font-weight="700" fill="#ECEAFA">
+      <rect x="70" y="270" width="132" height="34" rx="10" fill="#FAFAF5" fill-opacity="0.06" stroke="#FAFAF5" stroke-opacity="0.16"/>
+      <text x="136" y="292" text-anchor="middle">Midtrans Snap</text>
+      <rect x="212" y="270" width="152" height="34" rx="10" fill="#FAFAF5" fill-opacity="0.06" stroke="#FAFAF5" stroke-opacity="0.16"/>
+      <text x="288" y="292" text-anchor="middle">Go + PostgreSQL</text>
+      <rect x="374" y="270" width="140" height="34" rx="10" fill="#FAFAF5" fill-opacity="0.06" stroke="#FAFAF5" stroke-opacity="0.16"/>
+      <text x="444" y="292" text-anchor="middle">5 Preset Bisnis</text>
+    </g>
+
+    <!-- Alur pelanggan -->
+    <g>
+      <circle cx="86" cy="376" r="15" fill="#7C5CFF"/>
+      <text x="86" y="381" text-anchor="middle" font-size="13" font-weight="800" fill="#0E1030">1</text>
+      <text x="114" y="374" font-size="17" font-weight="800" fill="#FAFAF5">Pilih unit, tanggal, dan jam</text>
+      <text x="114" y="396" font-size="13.5" fill="#A9A4CC">Slot real-time: tersedia, ditahan, atau terisi</text>
+
+      <circle cx="86" cy="446" r="15" fill="#7C5CFF"/>
+      <text x="86" y="451" text-anchor="middle" font-size="13" font-weight="800" fill="#0E1030">2</text>
+      <text x="114" y="444" font-size="17" font-weight="800" fill="#FAFAF5">Isi nama &amp; WhatsApp — tanpa login</text>
+      <text x="114" y="466" font-size="13.5" fill="#A9A4CC">Lanjut bayar DP lewat Midtrans Snap</text>
+
+      <circle cx="86" cy="516" r="15" fill="#7C5CFF"/>
+      <text x="86" y="521" text-anchor="middle" font-size="13" font-weight="800" fill="#0E1030">3</text>
+      <text x="114" y="514" font-size="17" font-weight="800" fill="#FAFAF5">Kode booking langsung terbit</text>
+      <text x="114" y="536" font-size="13.5" fill="#A9A4CC">Invoice + sisa tagihan tampil jelas</text>
+    </g>
+
+    <text x="70" y="622" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" fill="#A9A4CC" fill-opacity="0.8">Go · chi · pgx  ×  React · Vite · Tailwind</text>
+  </g>
+
+  <!-- Tiket booking (demo preset studio) -->
+  <g transform="rotate(-2.5 900 322)" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+    <rect x="688" y="104" width="440" height="452" fill="#04050E" opacity="0.9"/>
+    <rect x="680" y="96" width="440" height="452" fill="#FAFAF5" stroke="#12140F" stroke-width="3"/>
+
+    <!-- Header tiket -->
+    <rect x="704" y="120" width="44" height="44" fill="#151843" stroke="#12140F" stroke-width="2"/>
+    <rect x="711" y="127" width="11" height="11" fill="#FAFAF5"/>
+    <rect x="727" y="127" width="11" height="11" fill="#7C5CFF"/>
+    <rect x="711" y="143" width="11" height="11" fill="#7C5CFF"/>
+    <rect x="727" y="143" width="11" height="11" fill="none" stroke="#FAFAF5" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="760" y="142" font-size="20" font-weight="800" fill="#12140F">Studio Nada</text>
+    <text x="760" y="163" font-size="12.5" fill="#6F6A5E">Studio A · Sewa per jam</text>
+    <rect x="1016" y="122" width="80" height="30" fill="#FFB020" stroke="#12140F" stroke-width="2"/>
+    <text x="1056" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#12140F">DP 30%</text>
+
+    <!-- Perforasi -->
+    <circle cx="680" cy="186" r="11" fill="#0C0E29"/>
+    <circle cx="1120" cy="186" r="11" fill="#0C0E29"/>
+    <path d="M692 186 H 1108" stroke="#12140F" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="2 7"/>
+
+    <!-- Tanggal -->
+    <text x="704" y="214" font-size="14" font-weight="800" fill="#12140F">Sen, 28 Des 2026</text>
+    <text x="1096" y="214" text-anchor="end" font-size="12" font-weight="600" fill="#6F6A5E">10.00 – 11.00</text>
+
+    <!-- Grid slot: 4 × 2 -->
+    <g font-size="16" font-weight="800">
+      <!-- baris 1 -->
+      <rect x="704" y="228" width="92" height="46" fill="#1E2258" stroke="#12140F" stroke-width="2"/>
+      <text x="750" y="257" text-anchor="middle" fill="#FAFAF5" fill-opacity="0.4">09.00</text>
+      <path d="M723 251 H 777" stroke="#FAFAF5" stroke-opacity="0.45" stroke-width="2"/>
+      <rect x="804" y="228" width="92" height="46" fill="#FFFFFF" stroke="#12140F" stroke-width="2"/>
+      <text x="850" y="257" text-anchor="middle" fill="#12140F">10.00</text>
+      <rect x="911" y="237" width="92" height="46" fill="#12140F"/>
+      <rect x="904" y="228" width="92" height="46" fill="#E4572E" stroke="#12140F" stroke-width="2"/>
+      <text x="950" y="257" text-anchor="middle" fill="#FAFAF5">11.00</text>
+      <rect x="1004" y="228" width="92" height="46" fill="#FFFFFF" stroke="#12140F" stroke-width="2"/>
+      <text x="1050" y="257" text-anchor="middle" fill="#12140F">12.00</text>
+
+      <!-- baris 2 -->
+      <rect x="704" y="286" width="92" height="46" fill="#FFFFFF" stroke="#12140F" stroke-width="2"/>
+      <text x="750" y="315" text-anchor="middle" fill="#12140F">13.00</text>
+      <rect x="804" y="286" width="92" height="46" fill="#FFB020" stroke="#12140F" stroke-width="2"/>
+      <text x="850" y="315" text-anchor="middle" fill="#12140F">14.00</text>
+      <rect x="904" y="286" width="92" height="46" fill="#FFFFFF" stroke="#12140F" stroke-width="2"/>
+      <text x="950" y="315" text-anchor="middle" fill="#12140F">15.00</text>
+      <rect x="1004" y="286" width="92" height="46" fill="#1E2258" stroke="#12140F" stroke-width="2"/>
+      <text x="1050" y="315" text-anchor="middle" fill="#FAFAF5" fill-opacity="0.4">16.00</text>
+      <path d="M1023 309 H 1077" stroke="#FAFAF5" stroke-opacity="0.45" stroke-width="2"/>
+    </g>
+
+    <!-- Legenda -->
+    <g font-size="12" font-weight="600" fill="#4D4A3F">
+      <rect x="704" y="349" width="12" height="12" fill="#FFFFFF" stroke="#12140F" stroke-width="1.5"/>
+      <text x="722" y="360">Tersedia</text>
+      <rect x="798" y="349" width="12" height="12" fill="#FFB020" stroke="#12140F" stroke-width="1.5"/>
+      <text x="816" y="360">Ditahan</text>
+      <rect x="892" y="349" width="12" height="12" fill="#1E2258" stroke="#12140F" stroke-width="1.5"/>
+      <text x="910" y="360">Terisi</text>
+      <rect x="974" y="349" width="12" height="12" fill="#E4572E" stroke="#12140F" stroke-width="1.5"/>
+      <text x="992" y="360">Dipilih</text>
+    </g>
+
+    <!-- Perforasi -->
+    <circle cx="680" cy="388" r="11" fill="#0C0E29"/>
+    <circle cx="1120" cy="388" r="11" fill="#0C0E29"/>
+    <path d="M692 388 H 1108" stroke="#12140F" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="2 7"/>
+
+    <!-- Pembayaran -->
+    <text x="704" y="416" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#6F6A5E">DP 30% SEKARANG</text>
+    <text x="704" y="448" font-size="28" font-weight="900" fill="#12140F">Rp 24.000</text>
+    <rect x="932" y="406" width="168" height="46" fill="#12140F"/>
+    <rect x="928" y="402" width="168" height="46" fill="#7C5CFF" stroke="#12140F" stroke-width="2"/>
+    <text x="1012" y="432" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.2" fill="#0E1030">BAYAR DP</text>
+
+    <path d="M704 472 H 1096" stroke="#12140F" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="2 6"/>
+    <text x="704" y="506" font-size="12" font-weight="700" fill="#12140F">Kode booking BK-7F2A</text>
+    <text x="1096" y="506" text-anchor="end" font-size="12" font-weight="600" fill="#6F6A5E">sisa Rp 56.000</text>
+  </g>
+</svg>
