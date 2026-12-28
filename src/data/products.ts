@@ -21,6 +21,8 @@ export type Product = {
     src: string; // path ke /public, misal "/videos/foo-demo.mp4"
     poster?: string; // opsional; fallback ke image
     duration?: string; // label durasi, misal "0:25"
+    label?: string; // label tombol/modal, default "Video demo"
+    aspect?: "landscape" | "portrait"; // rasio video, default landscape (16:9)
   };
 };
 
@@ -83,6 +85,13 @@ export const products: Product[] = [
       "Next.js 16, React 19, TypeScript, Tailwind CSS 4, lucide-react — tanpa UI kit eksternal",
     ],
     image: "/images/produk/launchpad-cover.png",
+    video: {
+      src: "/videos/launchpad-promo.mp4",
+      poster: "/images/produk/launchpad-video-poster.jpg",
+      duration: "0:10",
+      label: "Video iklan",
+      aspect: "portrait",
+    },
     demo: "https://launchpad-v1-two.vercel.app",
     github: "https://github.com/almondaja/launchpad",
     category: "Template",

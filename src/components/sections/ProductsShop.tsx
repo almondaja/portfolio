@@ -79,12 +79,13 @@ function ProductCard({
               <button
                 type="button"
                 onClick={() => onPlayVideo(product)}
-                aria-label={`Putar video demo ${product.name}${product.video.duration ? ` (${product.video.duration})` : ""}`}
+                aria-label={`Putar ${(product.video.label ?? "video demo").toLowerCase()} ${product.name}${product.video.duration ? ` (${product.video.duration})` : ""}`}
                 className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-extrabold transition-colors hover:bg-[#F7F5FF]"
                 style={{ borderColor: `${accent}33`, color: accent }}
               >
                 <Play size={13} fill="currentColor" aria-hidden="true" />
-                {product.video.duration ? `Video demo ${product.video.duration}` : "Video demo"}
+                {product.video.label ?? "Video demo"}
+                {product.video.duration ? ` ${product.video.duration}` : ""}
               </button>
             )}
             {product.demo && (
@@ -162,18 +163,27 @@ function VideoModal({ product, onClose }: { product: Product; onClose: () => voi
 
   if (!video) return null;
 
+  const videoLabel = video.label ?? "video demo";
+  const isPortrait = video.aspect === "portrait";
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Video demo ${product.name}`}
+      aria-label={`${videoLabel} ${product.name}`}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17152D]/80 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
-      <div className="w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
+      <div
+        className={isPortrait ? "mx-auto" : "w-full max-w-4xl"}
+        style={isPortrait ? { width: "min(88vw, calc(78vh * 9 / 16))" } : undefined}
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="mb-3 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-extrabold text-white">{product.name} — video demo</p>
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold text-white">
+              {product.name} — {videoLabel}
+            </p>
             {video.duration && (
               <p className="font-mono text-[11px] text-white/60">Durasi {video.duration}</p>
             )}
@@ -197,7 +207,11 @@ function VideoModal({ product, onClose }: { product: Product; onClose: () => voi
           muted
           playsInline
           preload="metadata"
-          className="aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl"
+          className={
+            isPortrait
+              ? "block aspect-[9/16] h-auto w-full rounded-2xl border border-white/10 bg-black shadow-2xl"
+              : "aspect-video w-full rounded-2xl border border-white/10 bg-black shadow-2xl"
+          }
         >
           Browser tidak mendukung pemutaran video. <a href={video.src}>Unduh video</a>.
         </video>
